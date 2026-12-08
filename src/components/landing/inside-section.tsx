@@ -67,7 +67,7 @@ export function InsideSection({ lang }: { lang: Locale }) {
   const copy = copies[lang]
 
   return (
-    <section aria-labelledby="inside-title" className="bg-white">
+    <section id="inside" aria-labelledby="inside-title" className="scroll-mt-[68px] bg-canvas-faq">
       <Frame className="px-5 py-[72px] sm:px-10 lg:py-[120px]">
         <div className="fade-in-view">
           <div className="text-center">

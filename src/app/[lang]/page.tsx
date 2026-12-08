@@ -9,6 +9,7 @@ import { HowSection } from "@/components/landing/how-section";
 import { InsideSection } from "@/components/landing/inside-section";
 import { ProofSection } from "@/components/landing/proof-section";
 import { SiteFooter } from "@/components/landing/site-footer";
+import { StatsSection } from "@/components/landing/stats-section";
 import { StickyCta } from "@/components/landing/sticky-cta";
 import { isLocale, type Locale } from "@/i18n/config";
 
@@ -38,6 +39,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <main id="main" tabIndex={-1} className="flex-1 bg-white outline-none">
         <AgencyHero lang={lang} />
         <Divider />
+        <StatsSection lang={lang} />
         <InsideSection lang={lang} />
         <HowSection lang={lang} />
         <ProofSection lang={lang} />
