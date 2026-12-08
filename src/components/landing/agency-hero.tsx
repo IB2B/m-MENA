@@ -22,9 +22,9 @@ const en = {
   navCta: "Book a call", // top bar, same booking link as the main button
   eyebrow: "For marketing and sales agencies",
   headline: {
-    lead: "Become the agency your clients can't leave.", // first line, black
-    rest: "Their whole business runs on your CRM.", // second line, grey
-    underline: "can't", // one word of the first line that gets the orange underline ("" for none)
+    lead: "You fill your clients' calendars.", // first line, black
+    rest: "Now fill your own.", // second line, grey
+    underline: "own", // one word that gets the orange underline ("" for none), on either line
   },
   intro: "Watch the short video to see how.",
   video: {
@@ -32,15 +32,15 @@ const en = {
     src: "/videos/agency-vsl.mp4",
     poster: null as string | null, // e.g. "/videos/agency-vsl-poster.jpg"; null = the CSS card below
     youtubeId: null as string | null, // e.g. "dQw4w9WgXcQ"
-    playLabel: "Play the video: how agencies earn from every client",
-    posterTitle: "How agencies earn from every client",
+    playLabel: "Play the video: how agencies sign more clients with TORCH",
+    posterTitle: "How agencies sign more clients with TORCH",
     brand: "TORCH",
   },
   cta: {
-    label: "See it with your logo",
+    label: "Book a free setup call",
     // The page's utm_* parameters are added to this link (booking-link.tsx).
     href: "https://crm.intelligentb2b.com/en/book?plan=agency&source=agency-landing",
-    note: "20-minute call. We build your first client account live, with your logo. No contracts.",
+    note: "20 minutes. We set up your account live on the call. No contracts.",
   },
   trust: "Set up by a real team, not a ticket queue.",
 }
@@ -53,21 +53,25 @@ const AVATARS = ["border border-line bg-white text-mute", "bg-hairline-soft text
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
 
-/** The first line with its underlined word (static orange line under the letters). */
+/** One title line, with its underlined word if it has one (static orange line under the letters). */
 function Lead({ text, underline }: { text: string; underline: string }) {
   return text.split(" ").map((word, i) => {
-    const marked = underline && word.replace(/[^\p{L}\p{N}']+$/u, "") === underline
+    // "own." → "own" + ".", so the line runs under the letters only
+    const bare = word.replace(/[^\p{L}\p{N}']+$/u, "")
     return (
       <span key={i}>
         {i > 0 && " "}
-        {marked ? (
-          <span className="relative inline-block">
-            {word}
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-[0.04em] bottom-[0.02em] h-[3px] rounded-full bg-torch sm:h-1"
-            />
-          </span>
+        {underline && bare === underline ? (
+          <>
+            <span className="relative inline-block">
+              {bare}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-[0.04em] bottom-[0.02em] h-[3px] rounded-full bg-torch sm:h-1"
+              />
+            </span>
+            {word.slice(bare.length)}
+          </>
         ) : (
           word
         )}
@@ -81,7 +85,7 @@ export function AgencyHero({ lang }: { lang: Locale }) {
 
   return (
     <>
-      {/* Top bar (MaxMed navbar): logo left, orange pill right */}
+      {/* Top bar (MaxMed navbar): TORCH mark left, orange pill right */}
       <header className="sticky top-0 z-40 border-b border-hairline bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] max-w-[1080px] items-center justify-between gap-4 px-5 sm:px-10">
           <Link
@@ -117,8 +121,8 @@ export function AgencyHero({ lang }: { lang: Locale }) {
 
             {/*
               Headline A/B variants (swap into `headline` in the config above):
-              A) lead: "Your own software company.", rest: "Without building software."
-              B) lead: "Stop being the agency that only runs ads.", rest: "Run your clients' whole sales system."
+              A) lead: "Sign more clients from the leads you already get.", rest: "Without chasing anyone."
+              B) lead: "Stop losing clients in your DMs.", rest: "Every lead answered, followed up, booked."
               The title may run wider than the 880px column so each line stays on one line on desktop:
               48px, 52px from 1280px wide.
             */}
@@ -129,7 +133,9 @@ export function AgencyHero({ lang }: { lang: Locale }) {
               <span className="block">
                 <Lead text={copy.headline.lead} underline={copy.headline.underline} />
               </span>{" "}
-              <span className="block text-mute">{copy.headline.rest}</span>
+              <span className="block text-mute">
+                <Lead text={copy.headline.rest} underline={copy.headline.underline} />
+              </span>
             </h1>
 
             <p className="mt-5 text-lg text-mute">{copy.intro}</p>

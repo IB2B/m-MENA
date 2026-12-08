@@ -1,5 +1,5 @@
 /*
- * "Inside every client account": what each client gets, as 8 cards (4×2 desktop, 2 columns tablet,
+ * "Inside TORCH": what the agency gets in its own account, as 8 cards (4×2 desktop, 2 columns tablet,
  * 1 column phone). Same MaxMed theme as the hero. Icons only, no mockups; the only motion is a fade-in
  * as the section scrolls into view (.fade-in-view in globals.css).
  */
@@ -8,10 +8,10 @@ import {
   ArrowRight,
   Bot,
   CalendarCheck,
-  ChartColumnIncreasing,
+  CreditCard,
+  MailCheck,
   Megaphone,
   MessagesSquare,
-  PanelsTopLeft,
   SquareKanban,
   Star,
   type LucideIcon,
@@ -23,28 +23,27 @@ import type { Locale } from "@/i18n/config"
 
 // ─── Edit everything here ───────────────────────────────────────────────────────────────────────
 const en = {
-  eyebrow: "Inside every client account",
+  eyebrow: "Inside TORCH",
   title: {
-    lead: "Everything your clients need to sell more.", // black
-    rest: "Under your name.", // grey
+    lead: "Everything you need to sign more clients.", // black
+    rest: "In one app.", // grey
   },
-  sub: "Each client gets their own account, with your logo on top. Our team sets it up. You show them the results.",
-  // One card each, in this order. Icons are set in ICONS below by the same keys. `forYou` makes the card
-  // cream with the badge.
+  sub: "Our team sets it all up in a week. You answer leads and close deals.",
+  // One card each, in this order. Icons are set in ICONS below by the same keys. `highlight` makes the
+  // card cream.
   cards: [
-    { key: "inbox", title: "No lead goes unanswered", text: "One inbox for WhatsApp, Instagram, Facebook and email. Missed calls get a text back." },
-    { key: "ai", title: "Replies at 11pm on a Sunday", text: "The AI assistant answers questions and books appointments while they sleep." },
-    { key: "bookings", title: "Fewer no-shows", text: "Online booking with automatic WhatsApp reminders." },
-    { key: "pipeline", title: "Every deal in sight", text: "A simple pipeline from first message to paid." },
-    { key: "reviews", title: "More 5-star reviews", text: "Happy customers get asked for a Google review automatically." },
-    { key: "campaigns", title: "Old customers come back", text: "WhatsApp, SMS and email campaigns in a few clicks." },
-    { key: "websites", title: "Pages that bring leads", text: "Websites and funnels built in. No extra tools." },
-    { key: "reports", title: "Proof your work pays", text: "Reports showing every lead you brought and what it turned into.", forYou: true },
-  ] as { key: keyof typeof ICONS; title: string; text: string; forYou?: boolean }[],
-  forYouBadge: "For you",
-  plus: "Plus payments and invoices, social media planner and a mobile app.",
+    { key: "inbox", title: "No lead lost in your DMs", text: "WhatsApp, Instagram, Facebook and email in one inbox. Missed calls get a text back." },
+    { key: "ai", title: "Leads answered at 11pm", text: "The AI assistant replies and books discovery calls while you sleep." },
+    { key: "bookings", title: "Discovery calls that happen", text: "Online booking with automatic WhatsApp reminders. Fewer no-shows." },
+    { key: "pipeline", title: "Every deal in sight", text: "A simple pipeline from first message to signed client." },
+    { key: "reviews", title: "More 5-star reviews", text: "Happy clients get asked for a Google review automatically." },
+    { key: "campaigns", title: "Old leads come back", text: "WhatsApp, SMS and email campaigns to everyone who said 'not now'." },
+    { key: "payments", title: "Get paid on time", text: "Send payment links and invoices from the same app." },
+    { key: "followups", title: "No proposal goes cold", text: "Automatic follow-ups on WhatsApp and email until they reply.", highlight: true },
+  ] as { key: keyof typeof ICONS; title: string; text: string; highlight?: boolean }[],
+  plus: "Plus websites and funnels, social media planner and a mobile app.",
   cta: {
-    label: "See it with your logo",
+    label: "Book a free setup call",
     // Same booking link as the hero; the page's utm_* parameters are added (booking-link.tsx).
     href: "https://crm.intelligentb2b.com/en/book?plan=agency&source=agency-landing",
   },
@@ -60,8 +59,8 @@ const ICONS = {
   pipeline: SquareKanban,
   reviews: Star,
   campaigns: Megaphone,
-  websites: PanelsTopLeft,
-  reports: ChartColumnIncreasing,
+  payments: CreditCard,
+  followups: MailCheck,
 } satisfies Record<string, LucideIcon>
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
@@ -95,17 +94,12 @@ export function InsideSection({ lang }: { lang: Locale }) {
               return (
                 <li
                   key={card.key}
-                  className={`relative rounded-[20px] border border-line p-6 ${card.forYou ? "bg-cream" : "bg-white"}`}
+                  className={`relative rounded-[20px] border border-line p-6 ${card.highlight ? "bg-cream" : "bg-white"}`}
                 >
                   <Icon aria-hidden="true" className="size-6 text-torch" strokeWidth={1.75} />
-                  {card.forYou && (
-                    <span className="absolute top-6 right-6 rounded-full border border-torch/40 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-torch-ink uppercase">
-                      {copy.forYouBadge}
-                    </span>
-                  )}
                   <h3 className="mt-5 text-lg leading-snug font-medium tracking-[-0.01em] text-ink">{card.title}</h3>
                   {/* #737373 is 4.2:1 on cream, under AA for 15px, so the cream card uses the darker grey */}
-                  <p className={`mt-2 text-[15px] leading-relaxed ${card.forYou ? "text-body" : "text-mute"}`}>
+                  <p className={`mt-2 text-[15px] leading-relaxed ${card.highlight ? "text-body" : "text-mute"}`}>
                     {card.text}
                   </p>
                 </li>
