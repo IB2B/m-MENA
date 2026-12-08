@@ -6,7 +6,6 @@
 
 import { CalendarDays } from "lucide-react"
 
-import { BookingLink } from "@/components/landing/booking-link"
 import type { Locale } from "@/i18n/config"
 
 // ─── Edit everything here ───────────────────────────────────────────────────────────────────────
@@ -39,8 +38,7 @@ const en = {
   ] as { tone: keyof typeof TONES; label: string; title: string; text: string }[],
   cta: {
     label: "Book a free setup call",
-    // Same booking link as the hero; the page's utm_* parameters are added (booking-link.tsx).
-    href: "https://crm.intelligentb2b.com/en/book?plan=agency&source=agency-landing",
+    href: "#book", // scrolls to the booking calendar at the end of the page
   },
   // The note under the button. Each language name is marked with its own language for screen readers.
   note: {
@@ -102,7 +100,7 @@ export function HowSection({ lang }: { lang: Locale }) {
           </ol>
 
           <div className="mt-10 text-center lg:mt-12">
-            <BookingLink
+            <a
               href={copy.cta.href}
               data-event="cta_click"
               data-cta="how"
@@ -110,7 +108,7 @@ export function HowSection({ lang }: { lang: Locale }) {
             >
               <CalendarDays aria-hidden="true" className="size-[18px]" />
               {copy.cta.label}
-            </BookingLink>
+            </a>
             <p className="mx-auto mt-4 max-w-[560px] text-sm leading-relaxed text-balance text-warm-mute">
               {copy.note.before}{" "}
               {languages.map((language, i) => (

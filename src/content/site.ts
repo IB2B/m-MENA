@@ -11,3 +11,14 @@ export const siteName = "Torch"
  * The number is the phone listed on intelligentb2b.com: +39 339 562 2204.
  */
 export const whatsappUrl = "https://wa.me/393395622204"
+
+/**
+ * TORCH booking page (embedded in the #book section, and the fallback button there). No plan
+ * parameter: the partner plan is a different page. The page's utm_* parameters are added in the browser (lib/utm.ts).
+ */
+export const bookingUrl = "https://crm.intelligentb2b.com/en/book?source=agency-landing"
+
+/** Footer contact details. */
+export const supportEmail = "support@intelligentb2b.com"
+export const phoneDisplay = "+39 339 5622 204"
+export const phoneHref = "tel:+393395622204"

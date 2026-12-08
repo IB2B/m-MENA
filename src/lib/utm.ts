@@ -6,8 +6,8 @@ const MAX_UTM_LENGTH = 200
 
 /**
  * Adds every utm_* parameter of `search` (e.g. location.search) to `href`, keeping href's own
- * parameters: withUtm("https://x.com/book?plan=agency", "?utm_source=meta") →
- * "https://x.com/book?plan=agency&utm_source=meta". `base` resolves a relative href.
+ * parameters: withUtm("https://x.com/book?source=x", "?utm_source=meta") →
+ * "https://x.com/book?source=x&utm_source=meta". `base` resolves a relative href.
  */
 export function withUtm(href: string, search: string, base?: string): string {
   const url = new URL(href, base)

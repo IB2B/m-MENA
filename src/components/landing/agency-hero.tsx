@@ -9,7 +9,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, UserRound } from "lucide-react"
 
-import { BookingLink } from "@/components/landing/booking-link"
 import { Frame } from "@/components/landing/frame"
 import { VslVideo } from "@/components/landing/vsl-video"
 import { localizeHref, type Locale } from "@/i18n/config"
@@ -38,8 +37,7 @@ const en = {
   },
   cta: {
     label: "Book a free setup call",
-    // The page's utm_* parameters are added to this link (booking-link.tsx).
-    href: "https://crm.intelligentb2b.com/en/book?plan=agency&source=agency-landing",
+    href: "#book", // scrolls to the booking calendar at the end of the page
     note: "20 minutes. We set up your account live on the call. No contracts.",
   },
   trust: "Set up by a real team, not a ticket queue.",
@@ -101,12 +99,12 @@ export function AgencyHero({ lang }: { lang: Locale }) {
             <span className="hidden text-sm text-mute sm:block">{copy.brand.by}</span>
           </Link>
           {/* 36px tall like MaxMed's button; the ::after strip makes the tap area 44px. */}
-          <BookingLink
+          <a
             href={copy.cta.href}
             className={`relative inline-flex h-9 items-center rounded-full bg-torch px-4 text-sm font-medium text-white transition-colors after:absolute after:inset-x-0 after:-inset-y-1 hover:bg-torch-hover ${ring}`}
           >
             {copy.navCta}
-          </BookingLink>
+          </a>
         </div>
       </header>
 
@@ -141,16 +139,19 @@ export function AgencyHero({ lang }: { lang: Locale }) {
             <p className="mt-5 text-lg text-mute">{copy.intro}</p>
 
             <div className="mx-auto mt-8 max-w-[880px]">
-              <VslVideo video={copy.video} />
+              {/* data-hero-video: the mobile sticky button shows once this has scrolled away */}
+              <div data-hero-video>
+                <VslVideo video={copy.video} />
+              </div>
 
-              <BookingLink
+              <a
                 href={copy.cta.href}
                 data-event="cta_click"
                 className={`mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-torch px-7 text-base font-medium text-white transition-colors hover:bg-torch-hover sm:w-auto ${ring}`}
               >
                 {copy.cta.label}
                 <ArrowRight aria-hidden="true" className="size-4" />
-              </BookingLink>
+              </a>
               <p className="mx-auto mt-4 max-w-[640px] text-sm leading-relaxed text-body">{copy.cta.note}</p>
 
               <div className="mt-8 flex items-center justify-center gap-3">

@@ -21,6 +21,7 @@
   --color-cream: #f4f0e6; /* TORCH cream: the video poster card, the highlighted feature card */
   /* "How it works" (dark section). Warm white on charcoal 16:1, muted 7.7:1 (6.9:1 on the card). The
      brand orange is too light for white text (3.35:1), so the orange card uses a deeper orange (4.7:1). */
+  --color-canvas-faq: rgb(245 245 245 / 0.4); /* FAQ section: #F5F5F5 at 40% */
   --color-charcoal: #1a1815;
   --color-charcoal-card: #25221f;
   --color-warm: #f5f1e9;

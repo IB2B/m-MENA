@@ -3,8 +3,8 @@ import type { Locale } from "@/i18n/config"
 // Page title and description for search engines and link previews.
 const en = {
   meta: {
-    title: "IntelligentB2B | [Page title for agencies]",
-    description: "[Page description: one or two sentences for search results and link previews]",
+    title: "TORCH for agencies | The CRM we set up for you",
+    description: "The CRM we set up for you. Calls, WhatsApp, bookings and reviews in one app. Live in a week, no contracts.",
   },
 }
 

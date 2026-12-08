@@ -17,7 +17,6 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { BookingLink } from "@/components/landing/booking-link"
 import { Frame } from "@/components/landing/frame"
 import type { Locale } from "@/i18n/config"
 
@@ -44,8 +43,7 @@ const en = {
   plus: "Plus websites and funnels, social media planner and a mobile app.",
   cta: {
     label: "Book a free setup call",
-    // Same booking link as the hero; the page's utm_* parameters are added (booking-link.tsx).
-    href: "https://crm.intelligentb2b.com/en/book?plan=agency&source=agency-landing",
+    href: "#book", // scrolls to the booking calendar at the end of the page
   },
 }
 
@@ -109,7 +107,7 @@ export function InsideSection({ lang }: { lang: Locale }) {
 
           <div className="mt-10 text-center lg:mt-12">
             <p className="text-sm text-mute">{copy.plus}</p>
-            <BookingLink
+            <a
               href={copy.cta.href}
               data-event="cta_click"
               data-cta="inside"
@@ -117,7 +115,7 @@ export function InsideSection({ lang }: { lang: Locale }) {
             >
               {copy.cta.label}
               <ArrowRight aria-hidden="true" className="size-4" />
-            </BookingLink>
+            </a>
           </div>
         </div>
       </Frame>
