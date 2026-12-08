@@ -17,7 +17,8 @@
   --color-mute: #737373;
   --color-hairline: #ebebeb;
   --color-hairline-soft: #f2f2f2;
-  --color-line: #e5e5e5; /* outlined chips and the mockup's borders */
+  --color-line: #e5e5e5; /* video and avatar borders */
+  --color-cream: #f4f0e6; /* TORCH cream: the video poster card */
   --color-canvas: #fafafa;
   --color-torch: #ee5f00;
   --color-torch-hover: #d45500;
@@ -295,32 +296,6 @@
     from {
       opacity: 0;
       transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  /* Agency hero mockup: client rows slide in from the left one by one, the "lead answered" card pops
-     in. Both play once; components pair them with motion-reduce:animate-none. */
-  --animate-row-in: row-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-pop-in: pop-in 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
-
-  @keyframes row-in {
-    from {
-      opacity: 0;
-      transform: translateX(-16px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes pop-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px) scale(0.9);
     }
     to {
       opacity: 1;
