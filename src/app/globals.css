@@ -18,7 +18,8 @@
   --color-hairline: #ebebeb;
   --color-hairline-soft: #f2f2f2;
   --color-line: #e5e5e5; /* video and avatar borders */
-  --color-cream: #f4f0e6; /* TORCH cream: the video poster card */
+  --color-cream: #f4f0e6; /* TORCH cream: the video poster card, the highlighted feature card */
+  --color-torch-ink: #a84400; /* orange for small text: 5.3:1 on cream, 6.1:1 on white */
   --color-canvas: #fafafa;
   --color-torch: #ee5f00;
   --color-torch-hover: #d45500;
@@ -494,6 +495,18 @@ html[dir="rtl"] {
   @media (prefers-reduced-motion: reduce) {
     .keyword[data-on] {
       animation: none;
+    }
+  }
+}
+
+/* Sections below the hero fade in as they scroll into view. Browsers without scroll-driven
+   animations, and visitors with reduced motion, just see them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in-view {
+      animation: fade-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
     }
   }
 }
