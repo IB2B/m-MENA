@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { DM_Sans } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { siteName, siteUrl } from "@/content/site";
 import { defaultLocale, dirOf, isLocale, localizeHref, ogLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 
-// Body text, labels, notes and buttons.
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-});
-
-// Serif for the hero intro text (font-serif).
-const display = Source_Serif_4({
-  variable: "--font-display",
+// TORCH brand fonts (same as the TORCH site): DM Sans for everything, Geist Mono (font-mono) only for
+// example figures and their "Example" labels.
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin", "latin-ext"],
 });
 
@@ -64,7 +60,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       dir={dirOf(lang)}
       // Keeps page-to-page navigation instant while in-page anchors scroll smoothly (globals.css).
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${display.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) inject attributes on <body>. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>

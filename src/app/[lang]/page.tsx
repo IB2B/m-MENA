@@ -1,16 +1,18 @@
 import { notFound } from "next/navigation";
 
+import { AgencyHero } from "@/components/landing/agency-hero";
 import { isLocale } from "@/i18n/config";
 
-// Sections are added here in the reference order as their content arrives: hero → testimonials →
-// pain points → what you get → technology → FAQ + dark "book a call" band → footer.
+// Only the hero is built so far. The sections below it come later; for now they are empty anchor
+// targets so the hero's in-page links (#earnings) already have somewhere to land.
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
   return (
-    <main id="main" tabIndex={-1} className="flex flex-1 items-center justify-center bg-white px-6 outline-none">
-      <p className="text-sm text-muted-foreground">[Landing page sections go here]</p>
+    <main id="main" tabIndex={-1} className="flex-1 bg-white outline-none">
+      <AgencyHero lang={lang} />
+      <div id="earnings" />
     </main>
   );
 }
