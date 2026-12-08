@@ -19,6 +19,13 @@
   --color-hairline-soft: #f2f2f2;
   --color-line: #e5e5e5; /* video and avatar borders */
   --color-cream: #f4f0e6; /* TORCH cream: the video poster card, the highlighted feature card */
+  /* "How it works" (dark section). Warm white on charcoal 16:1, muted 7.7:1 (6.9:1 on the card). The
+     brand orange is too light for white text (3.35:1), so the orange card uses a deeper orange (4.7:1). */
+  --color-charcoal: #1a1815;
+  --color-charcoal-card: #25221f;
+  --color-warm: #f5f1e9;
+  --color-warm-mute: #b0aaa0;
+  --color-torch-deep: #c44f00;
   --color-canvas: #fafafa;
   --color-torch: #ee5f00;
   --color-torch-hover: #d45500;

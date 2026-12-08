@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { AgencyHero } from "@/components/landing/agency-hero";
 import { Divider } from "@/components/landing/frame";
+import { HowSection } from "@/components/landing/how-section";
 import { InsideSection } from "@/components/landing/inside-section";
 import { isLocale } from "@/i18n/config";
 
@@ -16,7 +17,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <AgencyHero lang={lang} />
       <Divider />
       <InsideSection lang={lang} />
-      <Divider />
+      <HowSection lang={lang} />
       <div id="earnings" />
     </main>
   );
