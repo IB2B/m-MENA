@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DM_Sans } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
@@ -8,12 +8,7 @@ import { siteName, siteUrl } from "@/content/site";
 import { defaultLocale, dirOf, isLocale, localizeHref, ogLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 
-// TORCH brand fonts (same as the TORCH site): DM Sans for everything, Geist Mono (font-mono) only for
-// example figures and their "Example" labels.
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin", "latin-ext"],
-});
+// Fonts of the MaxMed theme: Geist Sans for everything, Geist Mono (font-mono) for small labels.
 
 // Only the English pages are published (served at / by src/proxy.ts); any other first segment is a 404.
 export const dynamicParams = false;
@@ -60,7 +55,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       dir={dirOf(lang)}
       // Keeps page-to-page navigation instant while in-page anchors scroll smoothly (globals.css).
       data-scroll-behavior="smooth"
-      className={`${dmSans.variable} ${GeistMono.variable} h-full antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) inject attributes on <body>. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
