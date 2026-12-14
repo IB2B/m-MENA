@@ -1,6 +1,6 @@
-// Languages of the site. English is the only one published and lives at the root (/, /book).
-// To add a language later: add it here, add its block to every file in src/i18n/dictionaries/ and to
-// the "Edit everything here" blocks in the landing components, then list it in generateStaticParams.
+// The site is English only, served at the root (/). The [lang] route segment stays so a language can be
+// added later: add it here, add its file to src/i18n/dictionaries/ (typed like en.ts) and to
+// getDictionary in src/i18n/index.ts. src/proxy.ts follows this list.
 export const locales = ["en"] as const
 export type Locale = (typeof locales)[number]
 export const defaultLocale: Locale = "en"
@@ -20,10 +20,23 @@ export const ogLocale: Record<Locale, string> = {
   en: "en_US",
 }
 
-/** "/privacy" → "/en/privacy" (English, the default, stays "/privacy"). Leaves anchors (#faq) and external URLs alone. */
+/** "/privacy" stays "/privacy" in the default language. Leaves anchors (#faq) and external URLs alone. */
 export function localizeHref(locale: Locale, href: string): string {
   if (!href.startsWith("/") || locale === defaultLocale) return href
   return href === "/" ? `/${locale}` : `/${locale}${href}`
+}
+
+/** Intl locale of each language: British English (day before month, 24-hour clock). */
+export const intlLocale: Record<Locale, string> = {
+  en: "en-GB",
+}
+
+/**
+ * A number in the page's language: 2900 → "2,900"; 6.9 → "6.9". Grouping is always on.
+ * Not for years, postcodes, phone numbers or IDs.
+ */
+export function formatNumber(locale: Locale, value: number, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(intlLocale[locale], { ...options, useGrouping: "always" }).format(value)
 }
 
 /** Replaces {name} placeholders: fmt("{n} days", { n: 14 }) → "14 days". */

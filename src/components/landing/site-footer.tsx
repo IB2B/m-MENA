@@ -1,34 +1,19 @@
 /*
  * Footer: TORCH lockup and one line on the left, contact on the right, company details and policy
- * links at the bottom.
+ * links at the bottom. Text: src/i18n/dictionaries/ (header.brand, footer).
  */
 
 import Image from "next/image"
 
 import { phoneDisplay, phoneHref, supportEmail } from "@/content/site"
-import type { Locale } from "@/i18n/config"
-
-// ─── Edit everything here ───────────────────────────────────────────────────────────────────────
-const en = {
-  brand: { name: "TORCH", by: "by Intelligent B2B" },
-  tagline: "The CRM we set up for you. Calls, WhatsApp, bookings and reviews in one app.",
-  company:
-    "© 2026 TORCH by Intelligent B2B Group SRL · Aleea Avrig, Nr. 3, Sector 2, 021851 Bucharest, Romania · VAT RO51222966",
-  // TORCH's own policy pages (on the booking site).
-  links: [
-    { label: "Privacy policy", href: "https://crm.intelligentb2b.com/en/privacy" },
-    { label: "Cookie policy", href: "https://crm.intelligentb2b.com/en/cookie-policy" },
-  ],
-}
-
-const copies: Record<Locale, typeof en> = { en }
-// ────────────────────────────────────────────────────────────────────────────────────────────────
+import type { Dictionary } from "@/i18n"
 
 const link =
-  "rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+  "rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-offset-2"
 
-export function SiteFooter({ lang }: { lang: Locale }) {
-  const copy = copies[lang]
+export function SiteFooter({ t }: { t: Dictionary }) {
+  const copy = t.footer
+  const brand = t.header.brand
 
   return (
     <footer className="border-t border-line bg-white">
@@ -39,9 +24,9 @@ export function SiteFooter({ lang }: { lang: Locale }) {
               <span className="grid size-7 place-items-center rounded-md border border-hairline bg-white">
                 <Image src="/brand/torch-mark.png" alt="" width={20} height={20} className="size-5" />
               </span>
-              <span className="text-[15px] font-semibold tracking-[-0.03em] text-ink">{copy.brand.name}</span>
+              <span className="text-[15px] font-semibold tracking-[-0.03em] text-ink">{brand.name}</span>
               <span aria-hidden="true" className="h-4 w-px bg-hairline" />
-              <span className="text-sm text-mute">{copy.brand.by}</span>
+              <span className="text-sm text-mute">{brand.by}</span>
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-body">{copy.tagline}</p>
           </div>

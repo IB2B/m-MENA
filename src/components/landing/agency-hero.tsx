@@ -1,55 +1,25 @@
 /*
- * TORCH for marketing and sales agencies: top bar and hero, as a VSL (video sales letter). Layout and
- * theme follow the MaxMed site (maxmed-v1: white page, hairline frame, Geist, pill buttons), with TORCH
- * orange where MaxMed uses blue. Hero, centered, top to bottom: eyebrow, two-tone title, one line,
- * the video, the booking button, call note, trust row. The only motion is one fade-in on load.
+ * TORCH for marketing and sales agencies: top bar and hero. White page, DM Sans, pill buttons, TORCH
+ * orange as the one accent. Hero, centered, top to bottom: eyebrow, two-tone title (light 300), subline, the hero
+ * media (HERO_MEDIA: video with its intro line and presenter line, or an app screenshot, or nothing),
+ * the booking button, call note, trust row. The only motion is one fade-in on load.
+ *
+ * Text: src/i18n/dictionaries/ (header, hero, cta). Video, screenshot, team photos and presenter:
+ * src/content/media.ts, chosen by the switches in src/content/flags.ts (see src/content/hero-media.ts).
  */
 
 import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight, UserRound } from "lucide-react"
+import { ArrowRight, CircleCheck } from "lucide-react"
 
+import { MONEY_BACK_CONFIRMED, SHOW_FOUNDER } from "@/content/flags"
+import { founderPhotoExists, heroMedia, teamPhotos } from "@/content/hero-media"
+import { founder, isTodo } from "@/content/media"
 import { Frame } from "@/components/landing/frame"
 import { VslVideo } from "@/components/landing/vsl-video"
-import { localizeHref, type Locale } from "@/i18n/config"
+import { fmt, localizeHref, type Locale } from "@/i18n/config"
+import type { Dictionary } from "@/i18n"
 
-// ─── Edit everything here ───────────────────────────────────────────────────────────────────────
-// One block per language. Only English is published; for Italian, add an `it` block typed
-// `typeof en` and list it in `copies` (and in src/i18n/config.ts).
-const en = {
-  brand: { name: "TORCH", by: "by Intelligent B2B", homeLabel: "TORCH by Intelligent B2B, home" },
-  navCta: "Book a call", // top bar, same booking link as the main button
-  eyebrow: "For marketing and sales agencies",
-  headline: {
-    lead: "You fill your clients' calendars.", // first line, black
-    rest: "Now fill your own.", // second line, grey
-    underline: "own", // one word that gets the orange underline ("" for none), on either line
-  },
-  intro: "Watch the short video to see how.",
-  video: {
-    // MP4 in public/videos/. To use YouTube instead, put the video ID in youtubeId (it wins over src).
-    src: "/videos/agency-vsl.mp4",
-    poster: null as string | null, // e.g. "/videos/agency-vsl-poster.jpg"; null = the CSS card below
-    youtubeId: null as string | null, // e.g. "dQw4w9WgXcQ"
-    playLabel: "Play the video: how agencies sign more clients with TORCH",
-    posterTitle: "How agencies sign more clients with TORCH",
-    brand: "TORCH",
-  },
-  cta: {
-    label: "Book a free setup call",
-    href: "#book", // scrolls to the booking calendar at the end of the page
-    note: "20 minutes. We set up your account live on the call. No contracts.",
-  },
-  trust: "Set up by a real team, not a ticket queue.",
-}
-
-const copies: Record<Locale, typeof en> = { en }
-// ────────────────────────────────────────────────────────────────────────────────────────────────
-
-/** Neutral avatar placeholders of the trust row (no photos of people). */
-const AVATARS = ["border border-line bg-white text-mute", "bg-hairline-soft text-mute", "bg-hairline text-body", "bg-ink text-white"]
-
-const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
+const ring = "outline-none focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-offset-2"
 
 /** One title line, with its underlined word if it has one (static orange line under the letters). */
 function Lead({ text, underline }: { text: string; underline: string }) {
@@ -78,91 +48,154 @@ function Lead({ text, underline }: { text: string; underline: string }) {
   })
 }
 
-export function AgencyHero({ lang }: { lang: Locale }) {
-  const copy = copies[lang]
+export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
+  const hero = t.hero
+  const media = heroMedia(lang)
+  const photos = teamPhotos()
+  const showFounder =
+    media.kind === "video" &&
+    SHOW_FOUNDER &&
+    ![founder.name, founder.photo, hero.founder.role].some(isTodo) &&
+    founderPhotoExists(founder.photo)
 
   return (
     <>
-      {/* Top bar (MaxMed navbar): TORCH mark left, orange pill right */}
+      {/* Top bar: TORCH mark left; orange pill right */}
       <header className="sticky top-0 z-40 border-b border-hairline bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex h-[68px] max-w-[1080px] items-center justify-between gap-4 px-5 sm:px-10">
-          <Link
+        <div className="mx-auto flex h-[68px] max-w-[1080px] items-center justify-between gap-3 px-5 sm:px-10">
+          <a
             href={localizeHref(lang, "/")}
-            aria-label={copy.brand.homeLabel}
+            aria-label={t.header.brand.homeLabel}
             className={`flex min-h-11 items-center gap-2 rounded-md ${ring}`}
           >
             <span className="grid size-7 place-items-center rounded-md border border-hairline bg-white">
               <Image src="/brand/torch-mark.png" alt="" width={20} height={20} priority className="size-5" />
             </span>
-            <span className="text-[15px] font-semibold tracking-[-0.03em] text-ink">{copy.brand.name}</span>
+            <span className="text-[15px] font-semibold tracking-[-0.03em] text-ink">{t.header.brand.name}</span>
             <span aria-hidden="true" className="hidden h-4 w-px bg-hairline sm:block" />
-            <span className="hidden text-sm text-mute sm:block">{copy.brand.by}</span>
-          </Link>
-          {/* 36px tall like MaxMed's button; the ::after strip makes the tap area 44px. */}
-          <a
-            href={copy.cta.href}
-            className={`relative inline-flex h-9 items-center rounded-full bg-torch px-4 text-sm font-medium text-white transition-colors after:absolute after:inset-x-0 after:-inset-y-1 hover:bg-torch-hover ${ring}`}
-          >
-            {copy.navCta}
+            <span className="hidden text-sm text-mute sm:block">{t.header.brand.by}</span>
           </a>
+          <div className="flex items-center gap-3">
+            {/* 36px tall; the ::after strip makes the tap area 44px. */}
+            <a
+              href="#book"
+              data-event="cta_click"
+              data-cta="nav"
+              className={`relative inline-flex h-9 items-center rounded-full bg-torch px-4 text-sm font-medium whitespace-nowrap text-white transition-colors after:absolute after:inset-x-0 after:-inset-y-1 hover:bg-torch-hover ${ring}`}
+            >
+              {t.header.navCta}
+            </a>
+          </div>
         </div>
       </header>
 
       <section aria-labelledby="hero-title">
-        {/* One fade-in for the whole hero; none with reduced motion. */}
+        {/* One soft entrance for the whole hero (starts visible, see hero-in in globals.css); none with reduced motion. */}
         <Frame className="px-5 pt-12 pb-16 text-center sm:px-10 sm:pt-16 sm:pb-20">
-          <div className="animate-fade-in motion-reduce:animate-none">
+          <div className="animate-hero-in motion-reduce:animate-none">
             <p className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-body uppercase">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-torch" />
-              {copy.eyebrow}
+              {hero.eyebrow}
             </p>
 
             {/*
-              Headline A/B variants (swap into `headline` in the config above):
-              A) lead: "Sign more clients from the leads you already get.", rest: "Without chasing anyone."
-              B) lead: "Stop losing clients in your DMs.", rest: "Every lead answered, followed up, booked."
-              The title may run wider than the 880px column so each line stays on one line on desktop:
-              48px, 52px from 1280px wide.
+              Headline A/B variants (swap into hero.headline in the language files):
+              A) reputation: lead: "Your name brings the enquiries.", rest: "TORCH makes sure every one is answered.", underline: "every"
+              B) hospitality: lead: "Every client is your guest.", rest: "And a guest is never kept waiting.", underline: "never"
+              Light (300) like every heading on the page. The title may run wider than the 880px column so
+              each line stays on one line on desktop: 48px, 56px from 1280px wide, where it also uses the
+              frame's side padding (xl:-mx-10, the full 1080px) for the longer first line.
             */}
             <h1
               id="hero-title"
-              className="mt-5 text-[40px] leading-[1.08] font-semibold tracking-[-0.05em] text-balance text-ink sm:text-[48px] xl:text-[52px]"
+              className="mt-5 text-[40px] leading-[1.08] font-light tracking-[-0.04em] text-balance text-ink sm:text-[48px] xl:-mx-10 xl:text-[56px]"
             >
               <span className="block">
-                <Lead text={copy.headline.lead} underline={copy.headline.underline} />
+                <Lead text={hero.headline.lead} underline={hero.headline.underline} />
               </span>{" "}
               <span className="block text-mute">
-                <Lead text={copy.headline.rest} underline={copy.headline.underline} />
+                <Lead text={hero.headline.rest} underline={hero.headline.underline} />
               </span>
             </h1>
 
-            <p className="mt-5 text-lg text-mute">{copy.intro}</p>
+            <p className="mx-auto mt-5 max-w-[640px] text-lg leading-8 text-balance text-mute">{hero.sub}</p>
+            {media.kind === "video" && <p className="mt-3 text-lg text-mute">{hero.intro}</p>}
 
             <div className="mx-auto mt-8 max-w-[880px]">
-              {/* data-hero-video: the mobile sticky button shows once this has scrolled away */}
-              <div data-hero-video>
-                <VslVideo video={copy.video} />
-              </div>
+              {media.kind === "screenshot" && (
+                // The same rounded cream frame as the video, with the app view inside it. width/height
+                // reserve its space, so the button below doesn't move while the image loads.
+                <div className="rounded-[20px] border border-line bg-cream p-2 sm:p-3">
+                  <Image
+                    src={media.image.src}
+                    alt={hero.screenshotAlt}
+                    width={media.image.width}
+                    height={media.image.height}
+                    priority
+                    fetchPriority="high"
+                    sizes="(min-width: 920px) 856px, calc(100vw - 56px)"
+                    className="h-auto w-full rounded-[12px] border border-line bg-white"
+                  />
+                </div>
+              )}
+              {media.kind === "video" && (
+                <>
+                  <VslVideo copy={hero.video} media={media.video} lang={lang} />
+                  {showFounder && (
+                    <p className="mt-4 flex items-center justify-center gap-2.5 text-sm text-body">
+                      <Image src={founder.photo} alt="" width={56} height={56} className="size-7 rounded-full object-cover" />
+                      {fmt(hero.founder.line, { name: founder.name, role: hero.founder.role })}
+                    </p>
+                  )}
+                </>
+              )}
 
+              {/* data-sticky-after: the mobile sticky button shows once this has scrolled away */}
               <a
-                href={copy.cta.href}
+                href="#book"
                 data-event="cta_click"
+                data-cta="hero"
+                data-sticky-after
                 className={`mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-torch px-7 text-base font-medium text-white transition-colors hover:bg-torch-hover sm:w-auto ${ring}`}
               >
-                {copy.cta.label}
+                {t.cta.label}
                 <ArrowRight aria-hidden="true" className="size-4" />
               </a>
-              <p className="mx-auto mt-4 max-w-[640px] text-sm leading-relaxed text-body">{copy.cta.note}</p>
+              <p className="mx-auto mt-4 max-w-[640px] text-sm leading-relaxed text-body">
+                {MONEY_BACK_CONFIRMED ? t.cta.moneyBackNote : hero.note}
+              </p>
 
-              <div className="mt-8 flex items-center justify-center gap-3">
-                <div aria-hidden="true" className="flex shrink-0 -space-x-2">
-                  {AVATARS.map((tone) => (
-                    <span key={tone} className={`grid size-8 place-items-center rounded-full ring-2 ring-white ${tone}`}>
-                      <UserRound className="size-4" />
-                    </span>
-                  ))}
-                </div>
-                <p className="text-left text-sm leading-snug font-medium text-ink">{copy.trust}</p>
+              <div className={`mt-8 flex items-center justify-center ${photos.length ? "gap-3" : "gap-2"}`}>
+                {photos.length > 0 ? (
+                  // Faces with first names on hover, keyboard focus or tap
+                  <ul aria-label={hero.teamLabel} className="flex shrink-0 -space-x-2">
+                    {photos.map((person) => (
+                      <li
+                        key={person.photo}
+                        tabIndex={0}
+                        className="group relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-offset-2"
+                      >
+                        <Image
+                          src={person.photo}
+                          alt={person.firstName}
+                          width={64}
+                          height={64}
+                          className="size-8 rounded-full object-cover ring-2 ring-white"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-xs font-medium whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none"
+                        >
+                          {person.firstName}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  // No real photos yet: a small orange check, never stand-in faces (generic icons look fake)
+                  <CircleCheck aria-hidden="true" className="size-[18px] shrink-0 text-torch" />
+                )}
+                <p className="text-left text-sm leading-snug font-medium text-ink">{hero.trust}</p>
               </div>
             </div>
           </div>

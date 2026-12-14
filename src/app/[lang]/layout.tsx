@@ -1,25 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GeistSans } from "geist/font/sans";
+import { DM_Sans } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import "../globals.css";
 import { siteName, siteUrl } from "@/content/site";
-import { defaultLocale, dirOf, isLocale, localizeHref, ogLocale } from "@/i18n/config";
+import { dirOf, isLocale, localizeHref, locales, ogLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 
-// Fonts of the MaxMed theme: Geist Sans for everything, Geist Mono (font-mono) for small labels.
+// TORCH brand font: DM Sans for everything (self-hosted at build time, no request to Google from the
+// browser). Geist Mono stays for the small uppercase labels (font-mono).
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 
-// Only the English pages are published (served at / by src/proxy.ts); any other first segment is a 404.
+// English only, at / (served by src/proxy.ts); any other first segment is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ lang: defaultLocale }];
+  return locales.map((lang) => ({ lang }));
 }
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { title, description } = getDictionary(lang).common.meta;
+  const { title, description } = getDictionary(lang).meta;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -54,7 +56,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       dir={dirOf(lang)}
       // Keeps page-to-page navigation instant while in-page anchors scroll smoothly (globals.css).
       data-scroll-behavior="smooth"
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) inject attributes on <body>. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>

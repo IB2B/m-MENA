@@ -3,11 +3,11 @@
 import { useEffect, useSyncExternalStore } from "react"
 import { Analytics } from "@vercel/analytics/next"
 
-// Cookie banner: a slim bar at the bottom. Vercel Analytics loads only after "Allow"; the choice is
-// remembered in this browser (localStorage). While the bar is open, <html data-consent-open> is set so
-// the mobile sticky button stays out of its way.
+import { readChoice, saveChoice, subscribeChoice, type Choice } from "@/lib/consent"
 
-const STORAGE_KEY = "torch-consent" // "granted" | "denied"
+// Cookie banner: a slim bar at the bottom. Vercel Analytics (page views and the custom events in
+// lib/track.ts) loads only after "Allow"; the choice is remembered in this browser (lib/consent.ts).
+// While the bar is open, <html data-consent-open> is set so the mobile sticky button stays out of its way.
 
 export type ConsentCopy = {
   label: string // for screen readers: names the bar
@@ -17,41 +17,9 @@ export type ConsentCopy = {
   decline: string
 }
 
-type Choice = "granted" | "denied" | "ask"
-
-// The saved choice, read from localStorage. If storage is blocked the choice lives in memory for this
-// visit only, so the bar asks again next time (and analytics never loads without a yes).
-let memory: Choice = "ask"
-const listeners = new Set<() => void>()
-
-function readChoice(): Choice {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (saved === "granted" || saved === "denied") return saved
-  } catch {}
-  return memory
-}
-
-function saveChoice(value: "granted" | "denied") {
-  memory = value
-  try {
-    window.localStorage.setItem(STORAGE_KEY, value)
-  } catch {}
-  listeners.forEach((listener) => listener())
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  window.addEventListener("storage", listener) // a choice made in another tab
-  return () => {
-    listeners.delete(listener)
-    window.removeEventListener("storage", listener)
-  }
-}
-
 export function CookieConsent({ copy }: { copy: ConsentCopy }) {
   // null on the server and in the first render, so nothing flashes for visitors who already chose
-  const choice = useSyncExternalStore<Choice | null>(subscribe, readChoice, () => null)
+  const choice = useSyncExternalStore<Choice | null>(subscribeChoice, readChoice, () => null)
   const choose = saveChoice
 
   useEffect(() => {

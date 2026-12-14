@@ -2,14 +2,18 @@
 
 import { useEffect, useRef } from "react"
 
+import { formatNumber, type Locale } from "@/i18n/config"
+
 // A number that counts up from 0 once, the first time it scrolls into view. The server renders the
 // final number, so it's right without JavaScript and with prefers-reduced-motion (no counting then).
-// Screen readers get the final number from the hidden label; the counting digits are aria-hidden.
+// Always aria-hidden: the page gives screen readers the stat as one sentence instead (stats-section.tsx).
 
 const DURATION = 1200 // ms
 
-export function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
+// Every frame is written the page language's way ("2,900").
+export function CountUp({ value, suffix = "", locale }: { value: number; suffix?: string; locale: Locale }) {
   const digits = useRef<HTMLSpanElement>(null)
+  const final = formatNumber(locale, value)
 
   useEffect(() => {
     const el = digits.current
@@ -18,7 +22,7 @@ export function CountUp({ value, suffix = "" }: { value: number; suffix?: string
     const box = el.getBoundingClientRect()
     if (box.top < window.innerHeight && box.bottom > 0) return
 
-    el.textContent = "0"
+    el.textContent = formatNumber(locale, 0)
     let frame = 0
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -28,7 +32,7 @@ export function CountUp({ value, suffix = "" }: { value: number; suffix?: string
         const tick = (now: number) => {
           const t = Math.min((now - start) / DURATION, 1)
           const eased = 1 - Math.pow(1 - t, 3) // ease-out: fast start, gentle landing
-          el.textContent = String(Math.round(value * eased))
+          el.textContent = formatNumber(locale, Math.round(value * eased))
           if (t < 1) frame = requestAnimationFrame(tick)
         }
         frame = requestAnimationFrame(tick)
@@ -39,20 +43,14 @@ export function CountUp({ value, suffix = "" }: { value: number; suffix?: string
     return () => {
       observer.disconnect()
       cancelAnimationFrame(frame)
-      el.textContent = String(value)
+      el.textContent = final
     }
-  }, [value])
+  }, [value, locale, final])
 
   return (
-    <>
-      <span className="sr-only">
-        {value}
-        {suffix}
-      </span>
-      <span aria-hidden="true">
-        <span ref={digits}>{value}</span>
-        {suffix}
-      </span>
-    </>
+    <span aria-hidden="true">
+      <span ref={digits}>{final}</span>
+      {suffix}
+    </span>
   )
 }

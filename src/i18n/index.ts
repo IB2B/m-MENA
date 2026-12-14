@@ -1,13 +1,12 @@
 import type { Locale } from "@/i18n/config"
-import { common } from "@/i18n/dictionaries/common"
+import { en, type Dictionary } from "@/i18n/dictionaries/en"
 
-// All page text for one language. Each section file holds every language; only the requested one is
-// passed to components, so the browser never loads the others.
-// Server-side only: call it from pages and layouts, then pass each section its slice as `t`.
-export function getDictionary(locale: Locale) {
-  return {
-    common: common[locale],
-  }
+// All page text: src/i18n/dictionaries/en.ts. Server-side only: call it from pages and layouts, then
+// pass each section its slice as `t`.
+const dictionaries: Record<Locale, Dictionary> = { en }
+
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale]
 }
 
-export type Dictionary = ReturnType<typeof getDictionary>
+export type { Dictionary }

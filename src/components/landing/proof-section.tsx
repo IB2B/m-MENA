@@ -1,37 +1,24 @@
 /*
- * "Agencies using TORCH": 3 results from real agencies. Switched off (showProof = false) until real
- * quotes and numbers arrive; while off, nothing renders.
+ * "Agencies using TORCH": a results row (3 numbers) and testimonial cards from real agencies, between
+ * "How it works" and the FAQ. Hidden (SHOW_PROOF in src/content/flags.ts) until real quotes and numbers
+ * arrive; while off, nothing renders.
+ *
+ * Text: src/i18n/dictionaries/ (proof). Safety net: any result or card that still has a TODO in it is
+ * never shown, even with the switch on; with nothing real left, the section doesn't render at all.
  */
 
+import { SHOW_PROOF } from "@/content/flags"
+import { isTodo } from "@/content/media"
 import { Frame } from "@/components/landing/frame"
-import type { Locale } from "@/i18n/config"
+import type { Dictionary } from "@/i18n"
 
-// ─── Edit everything here ───────────────────────────────────────────────────────────────────────
-/** Turn on only once every card below holds a real agency's words and numbers, with their OK. */
-export const showProof = false
+const isReal = (item: Record<string, string>) => !Object.values(item).some(isTodo)
 
-const en = {
-  eyebrow: "Agencies using TORCH",
-  title: "Real agencies. Real numbers.",
-  // TODO: replace all three with real agencies (quote of 2 lines max, their numbers), then set
-  // showProof = true. These are placeholders and must never be published.
-  cards: [
-    { quote: "TODO quote", name: "TODO name", agency: "TODO agency", city: "TODO city", number: "+38%", label: "discovery calls booked" },
-    { quote: "TODO quote", name: "TODO name", agency: "TODO agency", city: "TODO city", number: "TODO", label: "TODO label" },
-    { quote: "TODO quote", name: "TODO name", agency: "TODO agency", city: "TODO city", number: "TODO", label: "TODO label" },
-  ],
-}
-
-const copies: Record<Locale, typeof en> = { en }
-// ────────────────────────────────────────────────────────────────────────────────────────────────
-
-/** Safety net: a card with TODO left in it is never shown, even with showProof on. */
-const isReal = (card: (typeof en)["cards"][number]) => !Object.values(card).some((value) => /TODO/i.test(value))
-
-export function ProofSection({ lang }: { lang: Locale }) {
-  const cards = copies[lang].cards.filter(isReal)
-  if (!showProof || cards.length === 0) return null
-  const copy = copies[lang]
+export function ProofSection({ t }: { t: Dictionary }) {
+  const copy = t.proof
+  const results = copy.results.filter(isReal)
+  const cards = copy.cards.filter(isReal)
+  if (!SHOW_PROOF || (results.length === 0 && cards.length === 0)) return null
 
   return (
     <section aria-labelledby="proof-title" className="bg-white">
@@ -44,27 +31,48 @@ export function ProofSection({ lang }: { lang: Locale }) {
             </p>
             <h2
               id="proof-title"
-              className="mt-5 text-[32px] leading-[1.1] font-semibold tracking-[-0.045em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
+              className="mt-5 text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
             >
-              {copy.title}
+              <span className="block">{copy.title.lead}</span>{" "}
+              <span className="block text-mute">{copy.title.rest}</span>
             </h2>
           </div>
 
-          <ul className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3">
-            {cards.map((card) => (
-              <li key={card.name} className="flex flex-col rounded-[20px] border border-line bg-white p-7">
-                <p className="text-[40px] leading-none font-semibold tracking-[-0.04em] text-ink">{card.number}</p>
-                <p className="mt-2 text-sm text-mute">{card.label}</p>
-                <blockquote className="mt-6 line-clamp-2 flex-1 text-base leading-relaxed text-ink">
-                  &ldquo;{card.quote}&rdquo;
-                </blockquote>
-                <p className="mt-6 text-sm font-medium text-ink">{card.name}</p>
-                <p className="text-sm text-mute">
-                  {card.agency} · {card.city}
-                </p>
-              </li>
-            ))}
-          </ul>
+          {/* Results row: same look as "The numbers" (lines only between cells) */}
+          {results.length > 0 && (
+            <ul className="mt-12 grid gap-px bg-line sm:grid-cols-3 lg:mt-16">
+              {results.map((result) => (
+                <li key={result.label} className="bg-white py-6 text-center sm:px-6">
+                  <p className="text-[44px] leading-none font-light tracking-[-1.5px] text-ink tabular-nums lg:text-[56px]">
+                    {result.value}
+                  </p>
+                  <p className="mt-3 text-base leading-relaxed text-body">{result.label}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {cards.length > 0 && (
+            <ul className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3">
+              {cards.map((card) => (
+                <li key={card.name}>
+                  <figure className="flex h-full flex-col rounded-[20px] bg-cream p-7">
+                    <blockquote className="flex-1 text-lg leading-relaxed font-light text-ink">
+                      <p>&ldquo;{card.quote}&rdquo;</p>
+                    </blockquote>
+                    <figcaption className="mt-6 text-sm">
+                      <span className="block font-medium text-ink">
+                        {card.name}, {card.role}
+                      </span>
+                      <span className="block text-body">
+                        {card.agency} · {card.city}
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Frame>
     </section>

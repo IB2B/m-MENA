@@ -3,23 +3,23 @@
 import { useEffect, useState } from "react"
 import { ArrowRight } from "lucide-react"
 
-// Phones only: an orange "Book a free setup call" bar fixed to the bottom, shown once the hero video has
+// Phones only: an orange "Book a free setup call" bar fixed to the bottom, shown once the hero button has
 // scrolled off the top, hidden again when the #book section comes into view (and below it), and while
 // the cookie bar is open (<html data-consent-open>).
 export function StickyCta({ label, href }: { label: string; href: string }) {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    const video = document.querySelector("[data-hero-video]")
+    const hero = document.querySelector("[data-sticky-after]")
     const book = document.getElementById("book")
-    if (!video || !book) return
+    if (!hero || !book) return
 
     let frame = 0
     const update = () => {
       frame = 0
-      const pastVideo = video.getBoundingClientRect().bottom < 0
+      const pastHero = hero.getBoundingClientRect().bottom < 0
       const beforeBook = book.getBoundingClientRect().top > window.innerHeight
-      setShow(pastVideo && beforeBook)
+      setShow(pastHero && beforeBook)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)

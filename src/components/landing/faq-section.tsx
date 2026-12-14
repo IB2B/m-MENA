@@ -2,60 +2,32 @@
  * FAQ: an accordion of native <details> sharing one name, so opening one closes the other (no
  * JavaScript; browsers without the shared name just let several stay open). The same questions go to
  * search engines as FAQPage structured data.
+ *
+ * Text: src/i18n/dictionaries/ (faq). Two answers follow the switches in src/content/flags.ts:
+ * - "How much does it cost?" starts with "From €X/month, setup included." when PRICE_FROM is set.
+ * - "Is there a contract?" ends with the 30-day money-back line only when MONEY_BACK_CONFIRMED is on.
  */
 
+import { MONEY_BACK_CONFIRMED, PRICE_FROM } from "@/content/flags"
 import { Frame } from "@/components/landing/frame"
-import type { Locale } from "@/i18n/config"
+import { fmt, formatNumber, type Locale } from "@/i18n/config"
+import type { Dictionary } from "@/i18n"
 
-// ─── Edit everything here ───────────────────────────────────────────────────────────────────────
-const en = {
-  eyebrow: "FAQ",
-  title: "Questions agencies ask us.",
-  items: [
-    {
-      q: "We already use a CRM. Why switch?",
-      a: "Most agencies we talk to have leads spread across WhatsApp, DMs, email and a spreadsheet. TORCH puts them in one inbox and follows up for you, so nothing slips.",
-    },
-    {
-      q: "Do I have to set anything up myself?",
-      a: "No. Our team sets everything up in a week. On day 7 we walk you through it and you start using it.",
-    },
-    {
-      q: "Does it work with WhatsApp?",
-      a: "Yes. WhatsApp is the heart of TORCH. We connect it for you during setup.",
-    },
-    {
-      q: "We're a sales agency, not a marketing agency. Is it for us?",
-      a: "Yes. If your job is turning conversations into booked calls and signed deals, TORCH is built for exactly that.",
-    },
-    {
-      q: "How much does it cost?",
-      a: "One monthly plan, setup included, no contracts. We'll show you the right plan for your agency on the call.",
-    },
-    {
-      q: "Is there a contract?",
-      a: "No. Cancel anytime. If it's not for you in the first 30 days, you get your money back.",
-    },
-    {
-      q: "Is my data safe?",
-      a: "Yes. TORCH is GDPR compliant and your data stays yours.",
-    },
-    {
-      q: "What language is support in?",
-      a: "Real people, in Italiano, English, Français and العربية.",
-    },
-  ],
-}
+export function FaqSection({ lang, t }: { lang: Locale; t: Dictionary }) {
+  const copy = t.faq
+  const items = copy.items.map((item) => {
+    if (item.id === "price" && PRICE_FROM !== null) {
+      const price = formatNumber(lang, PRICE_FROM)
+      return { ...item, a: `${fmt(copy.priceFrom, { price })} ${item.a}` }
+    }
+    if (item.id === "contract" && MONEY_BACK_CONFIRMED) return { ...item, a: `${item.a} ${copy.moneyBack}` }
+    return item
+  })
 
-const copies: Record<Locale, typeof en> = { en }
-// ────────────────────────────────────────────────────────────────────────────────────────────────
-
-export function FaqSection({ lang }: { lang: Locale }) {
-  const copy = copies[lang]
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: copy.items.map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -63,7 +35,7 @@ export function FaqSection({ lang }: { lang: Locale }) {
   }
 
   return (
-    <section aria-labelledby="faq-title" className="bg-canvas-faq">
+    <section aria-labelledby="faq-title" className="bg-white">
       <script
         type="application/ld+json"
         // Our own config text only; "<" is escaped so it can never close the script tag.
@@ -78,16 +50,16 @@ export function FaqSection({ lang }: { lang: Locale }) {
             </p>
             <h2
               id="faq-title"
-              className="mt-5 text-[32px] leading-[1.1] font-semibold tracking-[-0.045em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
+              className="mt-5 text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
             >
               {copy.title}
             </h2>
           </div>
 
           <div className="mx-auto mt-12 max-w-[760px] border-t border-line lg:mt-16">
-            {copy.items.map((item) => (
+            {items.map((item) => (
               <details key={item.q} name="faq" className="group border-b border-line">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg leading-snug font-medium text-ink outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg leading-snug font-medium text-ink outline-none focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                   {item.q}
                   {/* + turns into − when open */}
                   <span aria-hidden="true" className="relative grid size-5 shrink-0 place-items-center">

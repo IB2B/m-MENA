@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server"
 
-import { defaultLocale } from "@/i18n/config"
+import { defaultLocale, isLocale } from "@/i18n/config"
 
-// The site is English only, served at the root: / and /book show the /en pages without "/en" in the
-// address. /en/... redirects to the unprefixed address so each page has one URL. Any other first
-// segment is not published and ends up on the 404 page.
+// English (the only language) is served at the root: / shows the /en page without "/en" in the address,
+// and /en/... redirects to the unprefixed address so each page has one URL. Any other first segment
+// (including the old /it) ends up on the 404 page.
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const prefix = `/${defaultLocale}`
@@ -14,6 +14,9 @@ export function proxy(request: NextRequest) {
     url.pathname = pathname.slice(prefix.length) || "/"
     return NextResponse.redirect(url, 308)
   }
+
+  const first = pathname.split("/")[1] ?? ""
+  if (isLocale(first)) return NextResponse.next() // /en, /en/...
 
   const url = request.nextUrl.clone()
   url.pathname = `${prefix}${pathname === "/" ? "" : pathname}`

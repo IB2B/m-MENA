@@ -1,75 +1,38 @@
 /*
- * "How it works": the 3-step setup week, on charcoal. Same layout grid as the other sections (1080px
- * frame with rails, dimmed for the dark background). Cards in a row on desktop, stacked on phones. The
- * only motion is the fade-in as it scrolls into view (.fade-in-view in globals.css).
+ * "How it works": the 3-step setup week, on charcoal. Same 1080px column as the other sections. Cards
+ * in a row on desktop, stacked on phones. The only motion is the fade-in as it scrolls into view
+ * (.fade-in-view in globals.css).
+ *
+ * Text: src/i18n/dictionaries/ (how). The support languages below are written in their own language.
  */
 
 import { CalendarDays } from "lucide-react"
 
-import type { Locale } from "@/i18n/config"
+import { MONEY_BACK_CONFIRMED } from "@/content/flags"
+import type { Dictionary } from "@/i18n"
+import type { HowTone } from "@/i18n/dictionaries/en"
 
-// ─── Edit everything here ───────────────────────────────────────────────────────────────────────
-const en = {
-  eyebrow: "How it works",
-  title: {
-    lead: "Live in a week.", // warm white
-    rest: "We do the hard part.", // muted
-  },
-  // In order. `tone` picks the card colours: cream, dark or orange.
-  steps: [
-    {
-      tone: "cream",
-      label: "Day 1",
-      title: "Book a 20-minute call",
-      text: "We look at how leads reach you today and build your first booking page live on the call.",
-    },
-    {
-      tone: "dark",
-      label: "Days 2–6",
-      title: "We set everything up",
-      text: "Your WhatsApp, Instagram, email and calendar connected. Pipeline, follow-ups and reminders ready. You don't touch anything.",
-    },
-    {
-      tone: "orange",
-      label: "Day 7 · Live",
-      title: "You start closing",
-      text: "Every new lead gets an answer in seconds and a follow-up until they reply. You just show up to the calls.",
-    },
-  ] as { tone: keyof typeof TONES; label: string; title: string; text: string }[],
-  cta: {
-    label: "Book a free setup call",
-    href: "#book", // scrolls to the booking calendar at the end of the page
-  },
-  // The note under the button. Each language name is marked with its own language for screen readers.
-  note: {
-    before: "Setup included · No contracts · Support in",
-    languages: [
-      { name: "Italiano", lang: "it" },
-      { name: "English", lang: "en" },
-      { name: "Français", lang: "fr" },
-      { name: "العربية", lang: "ar" },
-    ],
-    and: "and",
-  },
-}
-
-const copies: Record<Locale, typeof en> = { en }
-// ────────────────────────────────────────────────────────────────────────────────────────────────
+/** Support languages in the note, each marked with its own language for screen readers. */
+const SUPPORT_LANGUAGES = [
+  { name: "Italiano", lang: "it" },
+  { name: "English", lang: "en" },
+  { name: "Français", lang: "fr" },
+  { name: "العربية", lang: "ar" },
+]
 
 // Card colours: [card, label, title, text]
-const TONES = {
+const TONES: Record<HowTone, readonly [string, string, string, string]> = {
   cream: ["bg-cream", "text-body", "text-ink", "text-body"],
   dark: ["bg-charcoal-card", "text-warm-mute", "text-warm", "text-warm-mute"],
   orange: ["bg-torch-deep", "text-white/85", "text-white", "text-white"],
-} as const
+}
 
-export function HowSection({ lang }: { lang: Locale }) {
-  const copy = copies[lang]
-  const languages = copy.note.languages
+export function HowSection({ t }: { t: Dictionary }) {
+  const copy = t.how
 
   return (
     <section aria-labelledby="how-title" className="bg-charcoal">
-      <div className="mx-auto max-w-[1080px] border-x border-white/10 px-5 py-[72px] sm:px-10 lg:py-[120px]">
+      <div className="mx-auto max-w-[1080px] px-5 py-[72px] sm:px-10 lg:py-[120px]">
         <div className="fade-in-view">
           <div className="text-center">
             <p className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-warm-mute uppercase">
@@ -79,7 +42,7 @@ export function HowSection({ lang }: { lang: Locale }) {
             {/* Same type as the other section titles */}
             <h2
               id="how-title"
-              className="mt-5 text-[32px] leading-[1.1] font-semibold tracking-[-0.045em] text-balance text-warm sm:text-[40px] lg:text-[44px]"
+              className="mt-5 text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-warm sm:text-[40px] lg:text-[44px]"
             >
               <span className="block">{copy.title.lead}</span>{" "}
               <span className="block text-warm-mute">{copy.title.rest}</span>
@@ -101,24 +64,30 @@ export function HowSection({ lang }: { lang: Locale }) {
 
           <div className="mt-10 text-center lg:mt-12">
             <a
-              href={copy.cta.href}
+              href="#book"
               data-event="cta_click"
               data-cta="how"
               className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-warm/5 px-6 text-base font-medium text-warm outline-none transition-colors hover:bg-warm/10 focus-visible:ring-2 focus-visible:ring-warm focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal sm:w-auto"
             >
               <CalendarDays aria-hidden="true" className="size-[18px]" />
-              {copy.cta.label}
+              {t.cta.label}
             </a>
             <p className="mx-auto mt-4 max-w-[560px] text-sm leading-relaxed text-balance text-warm-mute">
-              {copy.note.before}{" "}
-              {languages.map((language, i) => (
-                <span key={language.lang}>
-                  {i > 0 && (i === languages.length - 1 ? ` ${copy.note.and} ` : ", ")}
-                  <span lang={language.lang} dir={language.lang === "ar" ? "rtl" : undefined}>
-                    {language.name}
-                  </span>
-                </span>
-              ))}
+              {MONEY_BACK_CONFIRMED ? (
+                t.cta.moneyBackNote
+              ) : (
+                <>
+                  {copy.note.before}{" "}
+                  {SUPPORT_LANGUAGES.map((language, i) => (
+                    <span key={language.lang}>
+                      {i > 0 && (i === SUPPORT_LANGUAGES.length - 1 ? ` ${copy.note.and} ` : ", ")}
+                      <span lang={language.lang} dir={language.lang === "ar" ? "rtl" : undefined}>
+                        {language.name}
+                      </span>
+                    </span>
+                  ))}
+                </>
+              )}
             </p>
           </div>
         </div>
