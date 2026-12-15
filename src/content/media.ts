@@ -1,22 +1,30 @@
 // Files and names the page waits for. Put the files in /public at these paths, fill in the TODOs,
 // then turn on the matching switch in src/content/flags.ts. Text around them (labels, roles) is in the
-// language file, src/i18n/dictionaries/en.ts.
+// language file, src/i18n/dictionaries/.
 
-/** Hero video (HERO_MEDIA = "video"). Without the MP4 in /public, the hero shows the screenshot instead. */
+import type { Locale } from "@/i18n/config"
+
+/**
+ * Hero video (HERO_MEDIA = "video"), in the page's language. Without the MP4 in /public, the hero shows
+ * the screenshot instead. Its length on the cover is in the language files (hero.video.length).
+ */
 export const video = {
-  /** MP4, H.264 + AAC, 1080p or 720p. Loads only when the visitor presses play. */
-  src: "/videos/agency-vsl.mp4", // 31 s, 1920×1080, made in Remotion (added 2026-12-10)
+  /** MP4, H.264 + AAC, 1080p or 720p. Loads only when the visitor presses play. Both made in Remotion. */
+  src: {
+    ar: "/videos/agency-vsl-ar.mp4", // 31 s, 1920×1080, Arabic text, music without a voice-over (added 2026-12-15)
+    en: "/videos/agency-vsl.mp4", // 31 s, 1920×1080, English voice-over (added 2026-12-10)
+  } satisfies Record<Locale, string>,
   /**
    * Cover image shown before play, 16:9 (1600×900 or larger), ideally a face. null = TORCH title card.
-   * The current video has no face, and its key frames have their text in the middle, where the play
-   * button sits, so it uses the title card.
+   * The current videos have no face, and their key frames have their text in the middle, where the play
+   * button sits, so they use the title card.
    */
   poster: null as string | null,
   /**
    * Captions (WebVTT). The one matching the page language is on by default. Files not in /public are
    * skipped. e.g. { src: "/videos/agency-vsl.en.vtt", lang: "en", label: "English" }
    */
-  captions: [] as { src: string; lang: "en"; label: string }[], // TODO: add the .vtt file(s)
+  captions: [] as { src: string; lang: Locale; label: string }[], // TODO: add the .vtt file(s)
 }
 
 /**
@@ -26,6 +34,7 @@ export const video = {
  * (hero.screenshotAlt).
  */
 export const screenshot = {
+  ar: { src: "/screenshots/torch-inbox-en.webp", width: 1470, height: 827 }, // TODO: Arabic UI
   en: { src: "/screenshots/torch-inbox-en.webp", width: 1470, height: 827 }, // Team inbox, English UI
 }
 

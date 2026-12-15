@@ -1,10 +1,11 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { CalendarPlus, Check } from "lucide-react"
 
 import { StepsHeader } from "@/components/booking/booking-skeleton"
-import { fmt } from "@/i18n/config"
+import { dirOf, fmt, intlLocale } from "@/i18n/config"
 import type { BookingDict } from "@/i18n/dictionaries/en"
 import type { BookingInput, BookingLang, BookingResponse, SlotsResponse } from "@/lib/booking"
 import { track } from "@/lib/track"
@@ -17,9 +18,6 @@ import { browserTimeZone, formatLongDate, formatTime, timeZoneLabel } from "./ti
 type Step = "time" | "details" | "done"
 type Booked = { start: string; end: string }
 
-/** Dates and times: British English (24-hour clock, day before month). */
-const INTL: Record<BookingLang, string> = { en: "en-GB" }
-
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
 const outlinePill = `inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-medium text-ink transition-colors hover:bg-hairline-soft ${ring}`
 
@@ -27,7 +25,7 @@ const outlinePill = `inline-flex h-11 cursor-pointer items-center justify-center
 // routes (/api/booking/slots, /api/booking), which talk to GoHighLevel on the server. Loaded by
 // BookingFlow (booking-flow.tsx) once #book is near the screen.
 export default function BookingSteps({ t, lang }: { t: BookingDict; lang: BookingLang }) {
-  const intl = INTL[lang]
+  const intl = intlLocale[lang]
   const [step, setStep] = useState<Step>("time")
   // Empty until the browser tells us its timezone (it is unknown during server rendering).
   const [timeZone, setTimeZone] = useState("")
@@ -143,107 +141,110 @@ export default function BookingSteps({ t, lang }: { t: BookingDict; lang: Bookin
   const stepIndex = step === "time" ? 0 : step === "details" ? 1 : 2
 
   return (
-    // scroll-mt keeps the steps clear of the sticky top bar
-    <div ref={topRef} className="scroll-mt-[84px]">
-      <StepsHeader steps={t.steps} short={t.stepsShort} current={stepIndex} />
+    // DirectionProvider: the country list opens on the right side in Arabic
+    <DirectionProvider direction={dirOf(lang)}>
+      {/* scroll-mt keeps the steps clear of the sticky top bar */}
+      <div ref={topRef} className="scroll-mt-[84px]">
+        <StepsHeader steps={t.steps} short={t.stepsShort} current={stepIndex} />
 
-      <div className="pt-8">
-        {step === "time" ? (
-          <SlotPicker
-            t={t}
-            intl={intl}
-            timeZone={timeZone}
-            onTimeZoneChange={setTimeZone}
-            state={slots}
-            onRetry={() => void loadSlots(timeZone)}
-            notice={notice}
-            onPick={(s) => {
-              setSlot(s)
-              setNotice(undefined)
-              setServerError(undefined)
-              goTo("details")
-            }}
-          />
-        ) : null}
-
-        {step === "details" && slot ? (
-          <div>
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-cream px-5 py-4">
-              <div>
-                <p className="text-sm text-body">{t.yourCall}</p>
-                <p className="mt-0.5 text-base font-medium text-ink">
-                  {formatLongDate(slot, timeZone, intl)} · {formatTime(slot, timeZone, intl)}
-                </p>
-                <p className="text-sm text-body">{timeZoneLabel(timeZone, intl)}</p>
-              </div>
-              <button
-                type="button"
-                className={outlinePill}
-                onClick={() => {
-                  // Back to the calendar with fresh availability.
-                  void loadSlots(timeZone, true)
-                  goTo("time")
-                }}
-              >
-                {t.changeTime}
-              </button>
-            </div>
-            <DetailsForm
+        <div className="pt-8">
+          {step === "time" ? (
+            <SlotPicker
               t={t}
               intl={intl}
-              values={details}
-              onChange={setDetails}
-              toInput={toInput}
-              onSubmit={submit}
-              submitting={submitting}
-              serverError={serverError}
-              serverFields={serverFields}
+              timeZone={timeZone}
+              onTimeZoneChange={setTimeZone}
+              state={slots}
+              onRetry={() => void loadSlots(timeZone)}
+              notice={notice}
+              onPick={(s) => {
+                setSlot(s)
+                setNotice(undefined)
+                setServerError(undefined)
+                goTo("details")
+              }}
             />
-          </div>
-        ) : null}
+          ) : null}
 
-        {step === "done" && booked ? (
-          <div className="max-w-xl">
-            <span className="flex size-12 items-center justify-center rounded-full bg-torch text-white">
-              <Check className="size-6" aria-hidden="true" />
-            </span>
-            <h3
-              ref={doneRef}
-              tabIndex={-1}
-              className="mt-5 text-3xl leading-tight font-light tracking-[-0.03em] text-ink outline-none sm:text-4xl"
-            >
-              {fmt(t.confirmedTitle, { name: details.firstName.trim() })}
-            </h3>
-            {/* Start time only: the page promises a 20-minute call, the calendar slot is longer */}
-            <dl className="mt-6 grid gap-3 rounded-2xl bg-cream px-5 py-4 text-base">
-              <div className="flex flex-wrap justify-between gap-x-4">
-                <dt className="text-body">{t.dateLabel}</dt>
-                <dd className="font-medium text-ink">{formatLongDate(booked.start, timeZone, intl)}</dd>
+          {step === "details" && slot ? (
+            <div>
+              <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-cream px-5 py-4">
+                <div>
+                  <p className="text-sm text-body">{t.yourCall}</p>
+                  <p className="mt-0.5 text-base font-medium text-ink">
+                    {formatLongDate(slot, timeZone, intl)} · {formatTime(slot, timeZone, intl)}
+                  </p>
+                  <p className="text-sm text-body">{timeZoneLabel(timeZone, intl)}</p>
+                </div>
+                <button
+                  type="button"
+                  className={outlinePill}
+                  onClick={() => {
+                    // Back to the calendar with fresh availability.
+                    void loadSlots(timeZone, true)
+                    goTo("time")
+                  }}
+                >
+                  {t.changeTime}
+                </button>
               </div>
-              <div className="flex flex-wrap justify-between gap-x-4">
-                <dt className="text-body">{t.timeLabel}</dt>
-                <dd className="font-medium text-ink tabular-nums">{formatTime(booked.start, timeZone, intl)}</dd>
-              </div>
-              <div className="flex flex-wrap justify-between gap-x-4">
-                <dt className="text-body">{t.timezoneLabelShort}</dt>
-                <dd className="font-medium text-ink">{timeZoneLabel(timeZone, intl)}</dd>
-              </div>
-            </dl>
-            <p className="mt-5 text-base leading-relaxed text-body">{t.confirmedText}</p>
-            <p className="mt-3 text-sm text-body">{t.confirmedChange}</p>
-            <button
-              type="button"
-              className={`${outlinePill} mt-6 h-12 px-6 text-base`}
-              onClick={() =>
-                downloadIcs({ start: booked.start, end: booked.end, title: t.icsTitle, description: t.icsDescription })
-              }
-            >
-              <CalendarPlus className="size-5" aria-hidden="true" />
-              {t.addToCalendar}
-            </button>
-          </div>
-        ) : null}
+              <DetailsForm
+                t={t}
+                intl={intl}
+                values={details}
+                onChange={setDetails}
+                toInput={toInput}
+                onSubmit={submit}
+                submitting={submitting}
+                serverError={serverError}
+                serverFields={serverFields}
+              />
+            </div>
+          ) : null}
+
+          {step === "done" && booked ? (
+            <div className="max-w-xl">
+              <span className="flex size-12 items-center justify-center rounded-full bg-torch text-white">
+                <Check className="size-6" aria-hidden="true" />
+              </span>
+              <h3
+                ref={doneRef}
+                tabIndex={-1}
+                className="mt-5 text-3xl leading-tight font-light tracking-[-0.03em] text-ink outline-none sm:text-4xl"
+              >
+                {fmt(t.confirmedTitle, { name: details.firstName.trim() })}
+              </h3>
+              {/* Start time only: the page promises a 20-minute call, the calendar slot is longer */}
+              <dl className="mt-6 grid gap-3 rounded-2xl bg-cream px-5 py-4 text-base">
+                <div className="flex flex-wrap justify-between gap-x-4">
+                  <dt className="text-body">{t.dateLabel}</dt>
+                  <dd className="font-medium text-ink">{formatLongDate(booked.start, timeZone, intl)}</dd>
+                </div>
+                <div className="flex flex-wrap justify-between gap-x-4">
+                  <dt className="text-body">{t.timeLabel}</dt>
+                  <dd className="font-medium text-ink tabular-nums">{formatTime(booked.start, timeZone, intl)}</dd>
+                </div>
+                <div className="flex flex-wrap justify-between gap-x-4">
+                  <dt className="text-body">{t.timezoneLabelShort}</dt>
+                  <dd className="font-medium text-ink">{timeZoneLabel(timeZone, intl)}</dd>
+                </div>
+              </dl>
+              <p className="mt-5 text-base leading-relaxed text-body">{t.confirmedText}</p>
+              <p className="mt-3 text-sm text-body">{t.confirmedChange}</p>
+              <button
+                type="button"
+                className={`${outlinePill} mt-6 h-12 px-6 text-base`}
+                onClick={() =>
+                  downloadIcs({ start: booked.start, end: booked.end, title: t.icsTitle, description: t.icsDescription })
+                }
+              >
+                <CalendarPlus className="size-5" aria-hidden="true" />
+                {t.addToCalendar}
+              </button>
+            </div>
+          ) : null}
+        </div>
       </div>
-    </div>
+    </DirectionProvider>
   )
 }

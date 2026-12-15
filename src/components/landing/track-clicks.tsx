@@ -4,10 +4,10 @@ import { useEffect } from "react"
 
 import { track, type TrackEvent } from "@/lib/track"
 
-// One click listener for the whole page: any link or button with data-event="cta_click" or
-// data-event="whatsapp_click" sends that event, with data-cta as its location ("hero", "nav", "how",
+// One click listener for the whole page: any link or button with data-event="cta_click",
+// "whatsapp_click" or "crm_click" sends that event, with data-cta as its location ("hero", "nav", "how",
 // "inside", "sticky", "book"…). track() only sends after cookie consent.
-const CLICK_EVENTS = new Set<TrackEvent>(["cta_click", "whatsapp_click"])
+const CLICK_EVENTS = new Set<TrackEvent>(["cta_click", "whatsapp_click", "crm_click"])
 
 export function TrackClicks() {
   useEffect(() => {

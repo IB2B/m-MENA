@@ -24,6 +24,7 @@ import { track } from "@/lib/track"
 export type VideoCopy = {
   playLabel: string // the cover button, for screen readers
   posterTitle: string // on the title card
+  languageNote: string // beside the length, when the video is in another language ("" for none)
   length: string // "0:31", on the cover
   lengthLabel: string // "Length: 31 seconds", for screen readers
   controls: {
@@ -172,8 +173,10 @@ export function VslVideo({ copy, media, lang }: { copy: VideoCopy; media: VideoM
   return (
     // The bezel: what makes the block stand out from the white page
     <div className="rounded-[26px] bg-hairline-soft p-1.5 ring-1 ring-ink/10 sm:rounded-[28px] sm:p-2">
+      {/* Left to right in every language, like other video players */}
       <div
         ref={box}
+        dir="ltr"
         onPointerMove={(e) => {
           if (e.pointerType === "mouse") wake()
         }}
@@ -243,7 +246,7 @@ export function VslVideo({ copy, media, lang }: { copy: VideoCopy; media: VideoM
             type="button"
             onClick={start}
             disabled={state === "loading"}
-            aria-label={`${copy.playLabel}. ${copy.lengthLabel}`}
+            aria-label={`${[copy.playLabel, copy.lengthLabel, copy.languageNote].filter(Boolean).join(". ")}`}
             className={`group absolute inset-0 grid place-items-center ${media.poster ? "" : "bg-cream"} ${ring} focus-visible:ring-offset-0`}
           >
             {media.poster ? (
@@ -260,7 +263,7 @@ export function VslVideo({ copy, media, lang }: { copy: VideoCopy; media: VideoM
                     </span>
                     <span className="text-sm font-semibold tracking-[-0.03em] text-ink sm:text-base">TORCH</span>
                   </span>
-                  <span className="max-w-[24ch] text-lg leading-tight font-light tracking-[-0.03em] text-balance text-ink sm:text-3xl">
+                  <span dir="auto" className="max-w-[24ch] text-lg leading-tight font-light tracking-[-0.03em] text-balance text-ink sm:text-3xl">
                     {copy.posterTitle}
                   </span>
                 </>
@@ -284,6 +287,7 @@ export function VslVideo({ copy, media, lang }: { copy: VideoCopy; media: VideoM
             >
               <Play className="size-3 fill-current" />
               {copy.length}
+              {copy.languageNote && <span dir="auto">{copy.languageNote}</span>}
             </span>
           </button>
         )}

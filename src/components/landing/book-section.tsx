@@ -22,12 +22,12 @@ export function BookSection({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
     // scroll-mt keeps the title clear of the sticky top bar when a button scrolls here
     <section id="book" aria-labelledby="book-title" className="scroll-mt-[68px] bg-cream">
-      <div className="mx-auto max-w-[1080px] px-5 py-[72px] sm:px-10 lg:py-[120px]">
+      <div className="mx-auto max-w-[1080px] px-5 py-[72px] sm:px-10 lg:py-[104px]">
         <div className="fade-in-view">
           <div className="text-center">
             <h2
               id="book-title"
-              className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
+              className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px] rtl:leading-[1.35]"
             >
               <span className="block">{copy.title.lead}</span>{" "}
               <span className="block text-mute">{copy.title.rest}</span>

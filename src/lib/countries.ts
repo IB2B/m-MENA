@@ -1,9 +1,11 @@
 // Country dialling codes for the phone field of the booking calendar (#book).
 // Names are not stored: the page shows them in the visitor's language with Intl.DisplayNames.
 
+import type { Locale } from "@/i18n/config"
+
 export type Country = { code: string; dial: string }
 
-// Europe first (our main market), then the rest of the world. Add more as needed.
+// The form sorts them by name in the page's language. Add more as needed.
 export const countries: Country[] = [
   { code: "IT", dial: "+39" },
   { code: "FR", dial: "+33" },
@@ -47,6 +49,12 @@ export const countries: Country[] = [
   { code: "OM", dial: "+968" },
   { code: "JO", dial: "+962" },
   { code: "LB", dial: "+961" },
+  { code: "IQ", dial: "+964" },
+  { code: "PS", dial: "+970" },
+  { code: "SY", dial: "+963" },
+  { code: "YE", dial: "+967" },
+  { code: "LY", dial: "+218" },
+  { code: "SD", dial: "+249" },
   { code: "US", dial: "+1" },
   { code: "CA", dial: "+1" },
   { code: "MX", dial: "+52" },
@@ -60,7 +68,8 @@ export const countries: Country[] = [
   { code: "NZ", dial: "+64" },
 ]
 
-/** Preselected country code. The page is aimed at agencies in Italy, so Italy is preselected. */
-export const defaultCountry: Record<"en", string> = {
-  en: "IT",
+/** Preselected country code: the page is aimed at agencies in the UAE and the Gulf. */
+export const defaultCountry: Record<Locale, string> = {
+  ar: "AE",
+  en: "AE",
 }

@@ -1,14 +1,14 @@
-// All text of the page (English only), section by section. Numbers, stat
-// sources, links and switches are not here: they live in the sections and in src/content/.
+// English text of the page, section by section (Arabic, the main language: ar.ts, same keys). Links that
+// are the same in every language and switches are not here: they live in src/content/.
 // {name}-style placeholders are filled in by the page; keep them as they are.
 //
 // Written for UAE / Gulf agency owners (Dec 2026): British spelling (enquiry), no shaming or
-// "you're losing" hooks, no pressure or countdowns, the AI keeps the conversation warm until a person
-// steps in, never replaces the team.
+// "you're losing" hooks, no pressure or countdowns, the AI never replaces the team.
+// The 14-day free trial (hero, FAQ, booking) is the CRM site's offer: trialDays in crm-lp/src/content/pricing.ts.
+// Kept short on purpose (Dec 2026): one idea per section; the full feature list is on the CRM site.
 
-export type InsideCardKey = "inbox" | "bookings" | "followups" | "campaigns" | "reviews" | "payments"
+export type InsideCardKey = "answer" | "book" | "followup"
 export type HowTone = "cream" | "dark" | "orange"
-export type StatKey = "whatsapp-wanted" | "whatsapp-fastest" | "real-person" | "trust"
 
 export const en = {
   // Search engines and link previews
@@ -22,6 +22,14 @@ export const en = {
   header: {
     brand: { name: "TORCH", by: "by Intelligent B2B", homeLabel: "TORCH by Intelligent B2B, home" },
     navCta: "Book a call",
+    language: "Language", // names the language menu's list for screen readers
+  },
+
+  // Links to the CRM site (header, under the hero button, under the three jobs, footer)
+  crm: {
+    href: "https://crm.intelligentb2b.com/en",
+    label: "See the CRM",
+    more: "See everything TORCH does",
   },
 
   // Shared by every main button
@@ -38,14 +46,14 @@ export const en = {
       rest: "With TORCH, that's always you.", // second line, grey
       underline: "always", // one word that gets the orange underline ("" for none), on either line
     },
-    sub: "Every WhatsApp, Instagram and website enquiry answered in seconds, booked into your calendar and followed up for you. Our team sets it all up in a week.",
-    intro: "Watch the short video to see how.", // shown only with the video (HERO_MEDIA = "video")
+    sub: "TORCH answers every enquiry in seconds, books the call and follows up for you. Our team sets it all up in a week.",
     // Screen-reader description of the app screenshot under the headline (HERO_MEDIA = "screenshot")
     screenshotAlt:
       "TORCH team inbox: unread conversations on the left, an email thread in the middle and the contact's details on the right, with names blurred.",
     video: {
       playLabel: "Play the video with sound: how agencies sign more clients with TORCH",
       posterTitle: "How agencies sign more clients with TORCH", // on the title card (no cover image)
+      languageNote: "", // beside the length on the cover, when the video isn't in the page's language
       length: "0:31", // on the cover
       lengthLabel: "Length: 31 seconds", // read by screen readers
       // The player's own buttons once it plays (screen readers and tooltips)
@@ -60,8 +68,8 @@ export const en = {
         seek: "Video position",
       },
     },
-    note: "20 minutes with our team. No contracts. Support in English and Arabic.",
-    trust: "Set up by a real team, not a ticket queue.",
+    note: "14-day free trial. No contracts. Support in Arabic and English.",
+    trust: "Set up by a real team, not a ticket queue.", // beside the team photos, once they exist
     teamLabel: "Our setup team", // names the row of faces for screen readers
     founder: {
       line: "In the video: {name}, {role}",
@@ -69,67 +77,35 @@ export const en = {
     },
   },
 
-  stats: {
-    eyebrow: "The numbers",
-    title: {
-      lead: "You give clients your best work.", // black
-      rest: "Your own growth deserves the same.", // grey
-    },
-    sub: "Client work comes first. TORCH makes sure new business never waits.",
-    // The text after each number (numbers and links are in stats-section.tsx)
-    items: {
-      "whatsapp-wanted": "of UAE residents want businesses to offer WhatsApp.",
-      "whatsapp-fastest": "say WhatsApp is the easiest way to get a quick, accurate answer from a business.",
-      "real-person": "would rather deal with a real person than a chatbot.",
-      trust: "say trust is important or critical when deciding what to buy.",
-    } satisfies Record<StatKey, string>,
-    // Source under each stat (links in stats-section.tsx). {people} is a number, formatted per language.
-    // Report titles and years stay as published.
-    sources: {
-      "whatsapp-wanted": "Zbooni & YouGov, {people} UAE residents, 2024",
-      "whatsapp-fastest": "Zbooni & YouGov, {people} UAE residents, 2024",
-      "real-person": "Zbooni & YouGov, {people} UAE residents, 2024",
-      trust: "Edelman Trust Barometer 2026, UAE edition",
-    } satisfies Record<StatKey, string>,
-    source: "Source:", // read by screen readers before each source
-    newTab: "(opens in a new tab)", // read by screen readers after each source
-    closing:
-      "TORCH answers every enquiry in seconds, books the call while they're still interested and follows up until they reply. You take it from there.",
-    link: "See what's inside",
-  },
-
   inside: {
-    eyebrow: "Inside TORCH",
     title: {
-      lead: "Everything you need to sign more clients.", // black
-      rest: "In one app.", // grey
+      lead: "TORCH does the chasing.", // black
+      rest: "You close the deals.", // grey
     },
-    sub: "Our team sets it all up in a week. You answer leads and close deals.",
-    closeUp: "Close-up",
-    pipeline: {
-      title: "Every deal in sight",
-      text: "A simple pipeline from first message to signed client.",
-      columns: ["New lead", "Call booked", "Client signed"], // exactly 3
-    },
-    assistant: {
-      title: "Leads answered at 11pm",
-      text: "Your assistant replies instantly and books the call, so you step in when it matters.",
-      steps: ["New lead", "AI replies", "Call booked"], // exactly 3, short: they sit in one row on phones
-    },
-    // 6 small tiles, in this order (icons by key in inside-section.tsx)
+    // Exactly 3, in this order (icons by key in inside-section.tsx)
     cards: [
-      { key: "inbox", title: "No lead lost in your DMs", text: "WhatsApp, Instagram, Facebook and email in one inbox. Missed calls get a text back." },
-      { key: "bookings", title: "Discovery calls that happen", text: "Online booking with automatic WhatsApp reminders. Fewer no-shows." },
-      { key: "followups", title: "No proposal goes cold", text: "Automatic follow-ups on WhatsApp and email until they reply." },
-      { key: "campaigns", title: "Old leads come back", text: "WhatsApp, SMS and email campaigns to everyone who said 'not now'." },
-      { key: "reviews", title: "More 5-star reviews", text: "Happy clients get asked for a Google review automatically." },
-      { key: "payments", title: "Get paid on time", text: "Send payment links and invoices from the same app." },
+      {
+        key: "answer",
+        title: "Answers in seconds",
+        text: "WhatsApp, Instagram, email and your website in one inbox. An AI assistant replies at once, then your team takes over.",
+      },
+      {
+        key: "book",
+        title: "Books the call",
+        text: "Leads pick a time in your calendar and get WhatsApp reminders, so they don't forget.",
+      },
+      {
+        key: "followup",
+        title: "Follows up until they reply",
+        text: "No proposal goes cold. Follow-ups go out on WhatsApp and email automatically.",
+      },
     ] as { key: InsideCardKey; title: string; text: string }[],
-    plus: "Plus websites and funnels, social media planner and a mobile app.",
+    // One sourced number (link in inside-section.tsx). The report's name and year stay as published.
+    stat: "85% of UAE residents want businesses to offer WhatsApp.",
+    statSource: "Zbooni & YouGov, 2024",
   },
 
   how: {
-    eyebrow: "How it works",
     title: {
       lead: "Live in a week.", // warm white
       rest: "We do the hard part.", // muted
@@ -140,23 +116,21 @@ export const en = {
         tone: "cream",
         label: "Day 1",
         title: "Book a 20-minute call",
-        text: "We look at how leads reach you today and build your first booking page live on the call.",
+        text: "We look at how leads reach you today.",
       },
       {
         tone: "dark",
         label: "Days 2–6",
         title: "We set everything up",
-        text: "Your WhatsApp, Instagram, email and calendar connected. Pipeline, follow-ups and reminders ready. You don't touch anything.",
+        text: "WhatsApp, Instagram, email, calendar and follow-ups. You don't touch anything.",
       },
       {
         tone: "orange",
-        label: "Day 7 · Live",
-        title: "You start closing",
-        text: "Every new lead gets an answer in seconds and a follow-up until they reply. You just show up to the calls.",
+        label: "Day 7",
+        title: "You go live",
+        text: "Every new lead gets an answer in seconds. You take the calls.",
       },
     ] as { tone: HowTone; label: string; title: string; text: string }[],
-    // Note under the button: "Setup included · No contracts · Support in Italiano, English, Français and العربية"
-    note: { before: "Setup included · No contracts · Support in", and: "and" },
   },
 
   // Hidden (SHOW_PROOF in src/content/flags.ts) until every TODO holds a real agency's words and numbers.
@@ -176,7 +150,6 @@ export const en = {
   },
 
   faq: {
-    eyebrow: "FAQ",
     title: "Questions agencies ask us.",
     // `id` marks the answers the switches in src/content/flags.ts add to
     items: [
@@ -193,26 +166,14 @@ export const en = {
         a: "Yes. WhatsApp is the heart of TORCH. We connect it for you during setup.",
       },
       {
-        q: "We're a sales agency, not a marketing agency. Is it for us?",
-        a: "Yes. If your job is turning conversations into booked calls and signed deals, TORCH is built for exactly that.",
-      },
-      {
         id: "price",
         q: "How much does it cost?",
-        a: "One monthly plan, setup included, no contracts. We'll show you the right plan for your agency on the call.",
+        a: "You start with a 14-day free trial. Cancel before it ends and you pay nothing; otherwise your monthly plan begins, with setup included and no contract. We'll show you the right plan for your agency on the call.",
       },
       {
         id: "contract",
         q: "Is there a contract?",
         a: "No. Cancel anytime.",
-      },
-      {
-        q: "Is my data safe?",
-        a: "Yes. TORCH is GDPR compliant and your data stays yours.",
-      },
-      {
-        q: "What language is support in?",
-        a: "Real people, in Italiano, English, Français and العربية.",
       },
     ] as { id?: "price" | "contract"; q: string; a: string }[],
     priceFrom: "From €{price}/month, setup included.", // starts the price answer when PRICE_FROM is set
@@ -224,9 +185,9 @@ export const en = {
       lead: "Your next client is already looking for you.", // black
       rest: "Be the first to answer.", // grey
     },
-    sub: "Book a 20-minute call. We set up your account live, and you're closing with TORCH in a week.",
+    sub: "Pick a time for a free 20-minute call.",
     whatsapp: "Or message us on WhatsApp",
-    note: "Setup included · No contracts · Cancel anytime",
+    note: "14-day free trial · Setup included · Cancel anytime",
   },
 
   // The calendar in #book (components/booking/*): steps, form, errors, confirmation
@@ -288,7 +249,7 @@ export const en = {
     // Step 3
     confirmedTitle: "Thank you, {name}! Your call is booked.",
     confirmedText:
-      "We'll send you a confirmation on WhatsApp and email, and a reminder before the call. On the call we set up your TORCH account live with you.",
+      "We'll send you a confirmation on WhatsApp and email, and a reminder before the call. On the call we look at how leads reach you today and plan your setup.",
     confirmedChange: "Need to change the time? Just reply to our WhatsApp message.",
     dateLabel: "Date",
     timeLabel: "Time",

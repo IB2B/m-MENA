@@ -1,10 +1,11 @@
 /*
  * Footer: TORCH lockup and one line on the left, contact on the right, company details and policy
- * links at the bottom. Text: src/i18n/dictionaries/ (header.brand, footer).
+ * links (and the CRM site) at the bottom. Text: src/i18n/dictionaries/ (header.brand, footer).
  */
 
 import Image from "next/image"
 
+import { BookingLink } from "@/components/landing/booking-link"
 import { phoneDisplay, phoneHref, supportEmail } from "@/content/site"
 import type { Dictionary } from "@/i18n"
 
@@ -35,14 +36,27 @@ export function SiteFooter({ t }: { t: Dictionary }) {
               {supportEmail}
             </a>
             <a href={phoneHref} className={`inline-flex min-h-11 items-center ${link}`}>
-              {phoneDisplay}
+              <bdi dir="ltr">{phoneDisplay}</bdi>
             </a>
           </p>
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-sm leading-relaxed text-mute lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-          <p>{copy.company}</p>
-          <p className="flex shrink-0 gap-5">
+          <p dir="ltr" lang="en" className="rtl:text-right">
+            {copy.company}
+          </p>
+          <p className="flex shrink-0 flex-wrap gap-x-5">
+            <BookingLink
+              href={t.crm.href}
+              target="_blank"
+              rel="noopener"
+              data-event="crm_click"
+              data-cta="footer"
+              className={`inline-flex min-h-11 items-center ${link}`}
+            >
+              {t.crm.label}
+              <span className="sr-only"> {t.booking.newTab}</span>
+            </BookingLink>
             {copy.links.map((item) => (
               <a key={item.href} href={item.href} className={`inline-flex min-h-11 items-center ${link}`}>
                 {item.label}

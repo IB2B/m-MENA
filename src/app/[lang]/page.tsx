@@ -8,13 +8,12 @@ import { HowSection } from "@/components/landing/how-section";
 import { InsideSection } from "@/components/landing/inside-section";
 import { ProofSection } from "@/components/landing/proof-section";
 import { SiteFooter } from "@/components/landing/site-footer";
-import { StatsSection } from "@/components/landing/stats-section";
 import { StickyCta } from "@/components/landing/sticky-cta";
 import { TrackClicks } from "@/components/landing/track-clicks";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 
-// Sections in page order. All text: src/i18n/dictionaries/en.ts (English only, at /).
+// Sections in page order. All text: src/i18n/dictionaries/ (Arabic at /, English at /en).
 // Content that isn't ready yet (video, photos, proof, guarantee, price): src/content/flags.ts.
 // Every "Book a free setup call" button scrolls to #book (BookSection).
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -26,7 +25,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <main id="main" tabIndex={-1} className="flex-1 bg-white outline-none">
         <AgencyHero lang={lang} t={t} />
-        <StatsSection lang={lang} t={t} />
         <InsideSection t={t} />
         <HowSection t={t} />
         <ProofSection t={t} />

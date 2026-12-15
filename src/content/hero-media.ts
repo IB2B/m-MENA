@@ -8,6 +8,7 @@ import { join } from "node:path"
 import { HERO_MEDIA, SHOW_TEAM_PHOTOS } from "@/content/flags"
 import { isTodo, screenshot, team, video } from "@/content/media"
 import type { Locale } from "@/i18n/config"
+import type { VideoMedia } from "@/components/landing/vsl-video"
 
 /** True when "/videos/x.mp4" is a real file in /public (and not a TODO placeholder). */
 function inPublic(src: string | null | undefined): src is string {
@@ -16,17 +17,18 @@ function inPublic(src: string | null | undefined): src is string {
 }
 
 export type HeroMedia =
-  | { kind: "video"; video: typeof video }
+  | { kind: "video"; video: VideoMedia }
   | { kind: "screenshot"; image: { src: string; width: number; height: number } }
   | { kind: "none" }
 
 /** HERO_MEDIA, falling back video → screenshot → none when a file is missing. */
 export function heroMedia(lang: Locale): HeroMedia {
-  if (HERO_MEDIA === "video" && inPublic(video.src)) {
+  const src = video.src[lang]
+  if (HERO_MEDIA === "video" && inPublic(src)) {
     return {
       kind: "video",
       video: {
-        ...video,
+        src,
         // A missing cover or captions file would be a 404: leave it out instead.
         poster: inPublic(video.poster) ? video.poster : null,
         captions: video.captions.filter((c) => inPublic(c.src)),
