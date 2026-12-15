@@ -1,33 +1,40 @@
-// The site is English only, served at the root (/). The [lang] route segment stays so a language can be
-// added later: add it here, add its file to src/i18n/dictionaries/ (typed like en.ts) and to
-// getDictionary in src/i18n/index.ts. src/proxy.ts follows this list.
-export const locales = ["en"] as const
+// Arabic is the main language, served at the root (/); English is at /en. To add a language: add it here,
+// add its file to src/i18n/dictionaries/ (typed like en.ts) and to src/i18n/index.ts. src/proxy.ts, the
+// language menu and the booking calendar follow this list.
+export const locales = ["ar", "en"] as const
 export type Locale = (typeof locales)[number]
-export const defaultLocale: Locale = "en"
+export const defaultLocale: Locale = "ar"
+
+/** Names in the language menu, each in its own language. */
+export const localeNames: Record<Locale, string> = {
+  ar: "العربية",
+  en: "English",
+}
 
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value)
 }
 
-/** Text direction of a language (every published language reads left to right). */
+/** Arabic reads right to left. */
 export function dirOf(locale: Locale): "ltr" | "rtl" {
-  void locale
-  return "ltr"
+  return locale === "ar" ? "rtl" : "ltr"
 }
 
 /** Open Graph locale codes. */
 export const ogLocale: Record<Locale, string> = {
+  ar: "ar_AE",
   en: "en_US",
 }
 
-/** "/privacy" stays "/privacy" in the default language. Leaves anchors (#faq) and external URLs alone. */
+/** "/" stays "/" in the default language and becomes "/en" in English. Leaves anchors (#faq) and external URLs alone. */
 export function localizeHref(locale: Locale, href: string): string {
   if (!href.startsWith("/") || locale === defaultLocale) return href
   return href === "/" ? `/${locale}` : `/${locale}${href}`
 }
 
-/** Intl locale of each language: British English (day before month, 24-hour clock). */
+/** Intl locale of each language: UAE Arabic with Western digits; British English (24-hour clock). */
 export const intlLocale: Record<Locale, string> = {
+  ar: "ar-AE-u-nu-latn",
   en: "en-GB",
 }
 

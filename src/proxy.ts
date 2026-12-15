@@ -2,9 +2,9 @@ import { NextResponse, type NextRequest } from "next/server"
 
 import { defaultLocale, isLocale } from "@/i18n/config"
 
-// English (the only language) is served at the root: / shows the /en page without "/en" in the address,
-// and /en/... redirects to the unprefixed address so each page has one URL. Any other first segment
-// (including the old /it) ends up on the 404 page.
+// Arabic (the main language) is served at the root: / shows the /ar page without "/ar" in the address, and
+// /ar/... redirects to the unprefixed address so each page has one URL. English is at /en. Any other first
+// segment ends up on the 404 page.
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const prefix = `/${defaultLocale}`

@@ -25,13 +25,13 @@ export function ProofSection({ t }: { t: Dictionary }) {
       <Frame className="px-5 py-[72px] sm:px-10 lg:py-[120px]">
         <div className="fade-in-view">
           <div className="text-center">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-body uppercase">
+            <p className="inline-flex items-center gap-2 text-sm font-medium text-body">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-torch" />
               {copy.eyebrow}
             </p>
             <h2
               id="proof-title"
-              className="mt-5 text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
+              className="mt-5 text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px] rtl:leading-[1.35]"
             >
               <span className="block">{copy.title.lead}</span>{" "}
               <span className="block text-mute">{copy.title.rest}</span>

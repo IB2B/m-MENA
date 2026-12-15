@@ -15,6 +15,7 @@ import {
   type BookingFieldError,
   type BookingInput,
   type BookingLang,
+  latinDigits,
 } from "@/lib/booking"
 import { countries, defaultCountry } from "@/lib/countries"
 import { cn } from "@/lib/utils"
@@ -47,7 +48,7 @@ export function emptyDetails(lang: BookingLang): DetailsValues {
 
 /** Country code + the number as typed. A number typed with its own "+…" is kept as is. */
 export function fullPhone(values: Pick<DetailsValues, "country" | "phoneLocal">): string {
-  const typed = values.phoneLocal.trim()
+  const typed = latinDigits(values.phoneLocal).trim()
   if (typed.startsWith("+")) return typed
   const dial = countries.find((c) => c.code === values.country)?.dial ?? ""
   return `${dial}${typed.replace(/^0+(?=\d)/, "")}`
@@ -188,8 +189,9 @@ export function DetailsForm({ t, intl, values, onChange, toInput, onSubmit, subm
         {label("email", t.email)}
         <Input
           {...field("email")}
-          className={fieldClass}
+          className={`${fieldClass} rtl:text-right`}
           type="email"
+          dir="ltr"
           inputMode="email"
           autoComplete="email"
           value={values.email}
@@ -200,7 +202,8 @@ export function DetailsForm({ t, intl, values, onChange, toInput, onSubmit, subm
 
       <div className="sm:col-span-2">
         {label("phone", t.phone)}
-        <div className="flex gap-2">
+        {/* Country code, then number, left to right in every language: phone numbers read that way */}
+        <div dir="ltr" className="flex gap-2">
           <Select
             items={countryNames.map((c) => ({ value: c.code, label: `${c.code} ${c.dial}` }))}
             value={values.country}
@@ -213,7 +216,7 @@ export function DetailsForm({ t, intl, values, onChange, toInput, onSubmit, subm
               {countryNames.map((c) => (
                 <SelectItem key={c.code} value={c.code}>
                   <span className="truncate">{c.name}</span>
-                  <span className="ms-auto text-mute tabular-nums">{c.dial}</span>
+                  <span dir="ltr" className="ms-auto text-mute tabular-nums">{c.dial}</span>
                 </SelectItem>
               ))}
             </SelectContent>
@@ -287,7 +290,7 @@ export function DetailsForm({ t, intl, values, onChange, toInput, onSubmit, subm
         ) : (
           <>
             {t.submit}
-            <ArrowRight className="size-4" aria-hidden="true" />
+            <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
           </>
         )}
       </button>

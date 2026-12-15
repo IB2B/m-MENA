@@ -45,7 +45,7 @@ export function StickyCta({ label, href }: { label: string; href: string }) {
         className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-torch text-base font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
       >
         {label}
-        <ArrowRight aria-hidden="true" className="size-4" />
+        <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
       </a>
     </div>
   )

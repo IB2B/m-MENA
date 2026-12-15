@@ -1,20 +1,22 @@
 /*
- * TORCH for marketing and sales agencies: top bar and hero. White page, DM Sans, pill buttons, TORCH
+ * TORCH for marketing and sales agencies: top bar and hero. White page, Geist, pill buttons, TORCH
  * orange as the one accent. Hero, centered, top to bottom: eyebrow, two-tone title (light 300), subline, the hero
- * media (HERO_MEDIA: video with its intro line and presenter line, or an app screenshot, or nothing),
- * the booking button, call note, trust row. The only motion is one fade-in on load.
+ * media (HERO_MEDIA: video with its presenter line, or an app screenshot, or nothing), the booking button
+ * with the CRM link beside it, call note, team photos (once they exist). The only motion is one fade-in on load.
  *
  * Text: src/i18n/dictionaries/ (header, hero, cta). Video, screenshot, team photos and presenter:
  * src/content/media.ts, chosen by the switches in src/content/flags.ts (see src/content/hero-media.ts).
  */
 
 import Image from "next/image"
-import { ArrowRight, CircleCheck } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 
 import { MONEY_BACK_CONFIRMED, SHOW_FOUNDER } from "@/content/flags"
 import { founderPhotoExists, heroMedia, teamPhotos } from "@/content/hero-media"
 import { founder, isTodo } from "@/content/media"
+import { BookingLink } from "@/components/landing/booking-link"
 import { Frame } from "@/components/landing/frame"
+import { LanguageMenu } from "@/components/landing/language-menu"
 import { VslVideo } from "@/components/landing/vsl-video"
 import { fmt, localizeHref, type Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n"
@@ -60,7 +62,7 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
 
   return (
     <>
-      {/* Top bar: TORCH mark left; orange pill right */}
+      {/* Top bar: TORCH mark; then the CRM link (from tablets up), language menu and orange pill */}
       <header className="sticky top-0 z-40 border-b border-hairline bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] max-w-[1080px] items-center justify-between gap-3 px-5 sm:px-10">
           <a
@@ -75,7 +77,20 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
             <span aria-hidden="true" className="hidden h-4 w-px bg-hairline sm:block" />
             <span className="hidden text-sm text-mute sm:block">{t.header.brand.by}</span>
           </a>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <BookingLink
+              href={t.crm.href}
+              target="_blank"
+              rel="noopener"
+              data-event="crm_click"
+              data-cta="nav"
+              className={`hidden min-h-11 items-center gap-1 rounded-md px-2 text-sm font-medium text-ink underline-offset-4 hover:underline md:inline-flex ${ring}`}
+            >
+              {t.crm.label}
+              <ArrowUpRight aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+              <span className="sr-only"> {t.booking.newTab}</span>
+            </BookingLink>
+            <LanguageMenu lang={lang} label={t.header.language} />
             {/* 36px tall; the ::after strip makes the tap area 44px. */}
             <a
               href="#book"
@@ -93,7 +108,7 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
         {/* One soft entrance for the whole hero (starts visible, see hero-in in globals.css); none with reduced motion. */}
         <Frame className="px-5 pt-12 pb-16 text-center sm:px-10 sm:pt-16 sm:pb-20">
           <div className="animate-hero-in motion-reduce:animate-none">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-body uppercase">
+            <p className="inline-flex items-center gap-2 text-sm font-medium text-body">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-torch" />
               {hero.eyebrow}
             </p>
@@ -108,7 +123,7 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
             */}
             <h1
               id="hero-title"
-              className="mt-5 text-[40px] leading-[1.08] font-light tracking-[-0.04em] text-balance text-ink sm:text-[48px] xl:-mx-10 xl:text-[56px]"
+              className="mt-5 text-[40px] leading-[1.08] font-light tracking-[-0.04em] text-balance text-ink sm:text-[48px] xl:-mx-10 xl:text-[56px] rtl:text-[34px] rtl:leading-[1.35] rtl:sm:text-[46px] rtl:xl:text-[54px]"
             >
               <span className="block">
                 <Lead text={hero.headline.lead} underline={hero.headline.underline} />
@@ -119,7 +134,6 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
             </h1>
 
             <p className="mx-auto mt-5 max-w-[640px] text-lg leading-8 text-balance text-mute">{hero.sub}</p>
-            {media.kind === "video" && <p className="mt-3 text-lg text-mute">{hero.intro}</p>}
 
             <div className="mx-auto mt-8 max-w-[880px]">
               {media.kind === "screenshot" && (
@@ -151,23 +165,38 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
               )}
 
               {/* data-sticky-after: the mobile sticky button shows once this has scrolled away */}
-              <a
-                href="#book"
-                data-event="cta_click"
-                data-cta="hero"
-                data-sticky-after
-                className={`mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-torch px-7 text-base font-medium text-white transition-colors hover:bg-torch-hover sm:w-auto ${ring}`}
-              >
-                {t.cta.label}
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </a>
+              <div className="mt-8 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
+                <a
+                  href="#book"
+                  data-event="cta_click"
+                  data-cta="hero"
+                  data-sticky-after
+                  className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-torch px-7 text-base font-medium text-white transition-colors hover:bg-torch-hover sm:w-auto ${ring}`}
+                >
+                  {t.cta.label}
+                  <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
+                </a>
+                <BookingLink
+                  href={t.crm.href}
+                  target="_blank"
+                  rel="noopener"
+                  data-event="crm_click"
+                  data-cta="hero"
+                  className={`inline-flex min-h-12 items-center gap-1.5 rounded-full px-4 text-base font-medium text-ink underline underline-offset-4 hover:text-body ${ring}`}
+                >
+                  {t.crm.label}
+                  <ArrowUpRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+                  <span className="sr-only"> {t.booking.newTab}</span>
+                </BookingLink>
+              </div>
               <p className="mx-auto mt-4 max-w-[640px] text-sm leading-relaxed text-body">
                 {MONEY_BACK_CONFIRMED ? t.cta.moneyBackNote : hero.note}
               </p>
 
-              <div className={`mt-8 flex items-center justify-center ${photos.length ? "gap-3" : "gap-2"}`}>
-                {photos.length > 0 ? (
-                  // Faces with first names on hover, keyboard focus or tap
+              {/* Shown only once there are real photos (never stand-in faces) */}
+              {photos.length > 0 && (
+                <div className="mt-8 flex items-center justify-center gap-3">
+                  {/* Faces with first names on hover, keyboard focus or tap */}
                   <ul aria-label={hero.teamLabel} className="flex shrink-0 -space-x-2">
                     {photos.map((person) => (
                       <li
@@ -191,12 +220,9 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  // No real photos yet: a small orange check, never stand-in faces (generic icons look fake)
-                  <CircleCheck aria-hidden="true" className="size-[18px] shrink-0 text-torch" />
-                )}
-                <p className="text-left text-sm leading-snug font-medium text-ink">{hero.trust}</p>
-              </div>
+                  <p className="text-start text-sm leading-snug font-medium text-ink">{hero.trust}</p>
+                </div>
+              )}
             </div>
           </div>
         </Frame>

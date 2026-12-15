@@ -7,8 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans); /* TORCH brand font, set in app/[lang]/layout.tsx */
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist), var(--font-noto-arabic), ui-sans-serif, system-ui, sans-serif; /* set in app/[lang]/layout.tsx */
   --font-heading: var(--font-sans);
   /* MaxMed theme (Geist palette), with TORCH orange where MaxMed uses blue. On white: ink 17.9:1,
      body 8.5:1, mute 4.7:1 (fine for any text size), orange 3.35:1 (large text and graphics only). */
@@ -456,21 +455,9 @@
     @apply font-sans;
   }
 }
-/* Arabic pages: IBM Plex Sans Arabic for body and headings (Inter and Source Serif have no Arabic letters).
-   html[dir] beats next/font's classes that set --font-inter / --font-display, so every font utility follows. */
-html[dir="rtl"] {
-  --font-inter: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-plex-arabic), ui-serif, Georgia, serif;
-}
-
-/* Arabic letters join up, so letter spacing (tight or wide) breaks the words. Reset every
-   tracking-* utility to normal on Arabic pages. */
-html[dir="rtl"] {
-  --tracking-tighter: 0;
-  --tracking-tight: 0;
-  --tracking-wide: 0;
-  --tracking-wider: 0;
-  --tracking-widest: 0;
+/* Arabic letters join up, so any letter spacing (tight or wide) breaks the words. */
+html[dir="rtl"] body * {
+  letter-spacing: normal;
 }
 
 /* "Check if your city is available" glides down to the booking form. */

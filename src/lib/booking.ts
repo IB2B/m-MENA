@@ -2,6 +2,7 @@
 // meeting length, validation schema and error codes. Same GHL calendar as the TORCH site (crm-lp).
 import { z } from "zod"
 
+import { locales, type Locale } from "@/i18n/config"
 import { isValidEmail } from "@/lib/email"
 
 /** Length of a booking call, in minutes (matches the GHL calendar's slot length). */
@@ -10,8 +11,8 @@ export const MEETING_MINUTES = 30
 export const BOOKING_DAYS = 30
 
 /** Languages the booking calendar speaks (dates, errors). */
-export const BOOKING_LANGS = ["en"] as const
-export type BookingLang = (typeof BOOKING_LANGS)[number]
+export const BOOKING_LANGS = locales
+export type BookingLang = Locale
 
 /**
  * Values of the GHL contact custom field "plan_interest" (shared with the TORCH site). They must match
@@ -45,12 +46,17 @@ export function isValidTimeZone(value: unknown): value is string {
   }
 }
 
+/** Arabic keyboards type ٠١٢ (or ۰۱۲): the same digits as 012. */
+export function latinDigits(value: string): string {
+  return value.replace(/[٠-٩۰-۹]/g, (d) => String(d.charCodeAt(0) & 0xf))
+}
+
 /**
  * International phone number: "+", country code, then digits (E.164: 8 to 15 digits in total).
- * Spaces, dashes, dots and brackets are removed first.
+ * Spaces, dashes, dots and brackets are removed first, and Arabic digits (٠-٩, ۰-۹) become 0-9.
  */
 export function normalizePhone(value: string): string {
-  return value.replace(/[\s\-.()]/g, "")
+  return latinDigits(value).replace(/[\s\-.()]/g, "")
 }
 export function isValidPhone(value: unknown): value is string {
   return typeof value === "string" && /^\+[1-9]\d{7,14}$/.test(normalizePhone(value))

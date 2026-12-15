@@ -212,7 +212,7 @@ export function SlotPicker({ t, intl, timeZone, onTimeZoneChange, state, onRetry
                     aria-label={t.prevMonth}
                     className={`grid size-11 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-hairline-soft disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent ${ring}`}
                   >
-                    <ChevronLeft className="size-5" aria-hidden="true" />
+                    <ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -221,7 +221,7 @@ export function SlotPicker({ t, intl, timeZone, onTimeZoneChange, state, onRetry
                     aria-label={t.nextMonth}
                     className={`grid size-11 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-hairline-soft disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent ${ring}`}
                   >
-                    <ChevronRight className="size-5" aria-hidden="true" />
+                    <ChevronRight className="size-5 rtl:rotate-180" aria-hidden="true" />
                   </button>
                 </div>
               </div>

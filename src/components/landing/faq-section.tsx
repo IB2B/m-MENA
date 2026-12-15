@@ -41,25 +41,21 @@ export function FaqSection({ lang, t }: { lang: Locale; t: Dictionary }) {
         // Our own config text only; "<" is escaped so it can never close the script tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
-      <Frame className="px-5 py-[72px] sm:px-10 lg:py-[120px]">
+      <Frame className="px-5 py-[72px] sm:px-10 lg:py-[104px]">
         <div className="fade-in-view">
           <div className="text-center">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-body uppercase">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-torch" />
-              {copy.eyebrow}
-            </p>
             <h2
               id="faq-title"
-              className="mt-5 text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
+              className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px] rtl:leading-[1.35]"
             >
               {copy.title}
             </h2>
           </div>
 
-          <div className="mx-auto mt-12 max-w-[760px] border-t border-line lg:mt-16">
+          <div className="mx-auto mt-12 max-w-[760px] border-t border-line ">
             {items.map((item) => (
               <details key={item.q} name="faq" className="group border-b border-line">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg leading-snug font-medium text-ink outline-none focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-start text-lg leading-snug font-medium text-ink outline-none focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                   {item.q}
                   {/* + turns into − when open */}
                   <span aria-hidden="true" className="relative grid size-5 shrink-0 place-items-center">
@@ -67,19 +63,8 @@ export function FaqSection({ lang, t }: { lang: Locale; t: Dictionary }) {
                     <span className="absolute h-3.5 w-0.5 rounded-full bg-ink transition-transform group-open:scale-y-0 motion-reduce:transition-none" />
                   </span>
                 </summary>
-                <p className="pr-10 pb-6 text-base leading-relaxed text-body">
-                  {/* The Arabic language name in the support answer is marked right-to-left */}
-                  {item.a.includes("العربية") ? (
-                    <>
-                      {item.a.replace(/ ?العربية\.?$/, " ")}
-                      <span lang="ar" dir="rtl">
-                        العربية
-                      </span>
-                      .
-                    </>
-                  ) : (
-                    item.a
-                  )}
+                <p className="pe-10 pb-6 text-base leading-relaxed text-body">
+                  {item.a}
                 </p>
               </details>
             ))}
