@@ -40,7 +40,7 @@ export const ar: Dictionary = {
     video: {
       playLabel: "شغّل الفيديو مع الصوت: كيف تكسب الوكالات عملاء أكثر مع TORCH",
       posterTitle: "كيف تكسب الوكالات عملاء أكثر مع TORCH",
-      languageNote: "",
+      languageNote: "بالإنجليزية",
       length: "0:31",
       lengthLabel: "المدة: 31 ثانية",
       controls: {

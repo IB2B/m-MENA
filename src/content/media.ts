@@ -9,15 +9,15 @@ import type { Locale } from "@/i18n/config"
  * the screenshot instead. Its length on the cover is in the language files (hero.video.length).
  */
 export const video = {
-  /** MP4, H.264 + AAC, 1080p or 720p. Loads only when the visitor presses play. Both made in Remotion. */
+  /** MP4, H.264 + AAC, 1080p or 720p. Loads only when the visitor presses play. */
   src: {
-    ar: "/videos/agency-vsl-ar.mp4", // 31 s, 1920×1080, Arabic text, music without a voice-over (added 2026-12-15)
-    en: "/videos/agency-vsl.mp4", // 31 s, 1920×1080, English voice-over (added 2026-12-10)
+    ar: "/videos/agency-vsl.mp4", // the English video, labelled "in English" (hero.video.languageNote in ar.ts)
+    en: "/videos/agency-vsl.mp4", // 31 s, 1920×1080, English voice-over, made in Remotion (added 2026-12-10)
   } satisfies Record<Locale, string>,
   /**
    * Cover image shown before play, 16:9 (1600×900 or larger), ideally a face. null = TORCH title card.
-   * The current videos have no face, and their key frames have their text in the middle, where the play
-   * button sits, so they use the title card.
+   * The current video has no face, and its key frames have their text in the middle, where the play
+   * button sits, so it uses the title card.
    */
   poster: null as string | null,
   /**
