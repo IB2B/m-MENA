@@ -5,11 +5,8 @@
 // Written for UAE / Gulf agency owners (Dec 2026): British spelling (enquiry), no shaming or
 // "you're losing" hooks, no pressure or countdowns, the AI never replaces the team.
 // The 14-day free trial (hero, FAQ, booking) is the CRM site's offer: trialDays in crm-lp/src/content/pricing.ts.
-// The English page sells the 14-day trial and has more sections than the Arabic one: the blocks listed in
-// EnglishOnly (bottom of this file) are English only, and `inside` is Arabic only.
+// Both languages have the same sections: a change here needs the same change in ar.ts.
 
-export type InsideCardKey = "answer" | "book" | "followup"
-export type TwoToneTitle = { lead: string; rest: string }
 export type HowTone = "cream" | "dark" | "orange"
 
 export const en = {
@@ -41,12 +38,12 @@ export const en = {
     moneyBackNote: "20 minutes · No contracts · 30-day money-back guarantee",
   },
 
-  // English only: the trial offer's shared pieces
+  // The trial offer's shared pieces
   trial: {
     // Thin light bar above the header; the whole bar is one link to #book
     topBar: {
       text: "14 days free · Setup included · No contracts · Support in English and",
-      arabic: "العربية", // ends the line above, marked as Arabic for screen readers
+      otherLanguage: "العربية", // ends the line above, in the other language's own name
       link: "Start your free trial",
     },
     // Secondary button: the booking page on the CRM site (opens in a new tab)
@@ -89,7 +86,6 @@ export const en = {
         seek: "Video position",
       },
     },
-    note: "", // the check row (trial.heroChecks) takes its place
     trust: "Set up by a real team, not a ticket queue.", // beside the team photos, once they exist
     teamLabel: "Our setup team", // names the row of faces for screen readers
     founder: {
@@ -98,7 +94,7 @@ export const en = {
     },
   },
 
-  // English only. Four numbers on light grey (source link in stats-section.tsx).
+  // Four numbers on light grey (source link in stats-section.tsx).
   stats: {
     title: { lead: "In the UAE, speed wins the client.", rest: "Here's the proof." },
     items: [
@@ -115,7 +111,7 @@ export const en = {
     cta: "Try it free for 14 days",
   },
 
-  // English only. Five numbered steps, then the band with the button.
+  // Five numbered steps, then the band with the button.
   features: {
     eyebrow: "From first message to signed client",
     title: { lead: "Everything you need to win the client.", rest: "In one app." },
@@ -129,9 +125,10 @@ export const en = {
     ],
     closing: "All of it set up by our team. You never touch the tech.",
     cta: "Start my free trial",
+    more: { text: "Want to know more features?", link: "Book a call" }, // same link as trial.call
   },
 
-  // English only. Each row: what it is, then one cell per column.
+  // Each row: what it is, then one cell per column.
   compare: {
     title: { lead: "Why agencies pick TORCH.", rest: "Side by side." },
     feature: "Feature", // names the first column for screen readers (its header is blank)
@@ -192,7 +189,7 @@ export const en = {
     ],
   },
 
-  // English only. Before the FAQ.
+  // Before the FAQ.
   offer: {
     eyebrow: "The offer",
     title: { lead: "Everything. Set up for you.", rest: "Free for 14 days." },
@@ -237,7 +234,7 @@ export const en = {
   },
 
   faq: {
-    title: { lead: "Questions?", rest: "Straight answers." } as string | TwoToneTitle,
+    title: { lead: "Questions?", rest: "Straight answers." },
     // `id` marks the answers the switches in src/content/flags.ts add to
     items: [
       {
@@ -278,7 +275,6 @@ export const en = {
     },
     sub: "Full access for 14 days. Our team sets it up with you. Cancel before day 14 and you pay nothing.",
     whatsapp: "Or message us on WhatsApp",
-    note: "", // the check row (trial.book.checks) takes its place
   },
 
   // The calendar in #book (components/booking/*): steps, form, errors, confirmation
@@ -369,18 +365,5 @@ export const en = {
   },
 }
 
-type EnglishOnly = "trial" | "stats" | "features" | "compare" | "offer"
-
-/** The three cards and one number after the hero: the Arabic page only (the English one has stats + features). */
-export type InsideCopy = {
-  title: TwoToneTitle
-  /** Exactly 3, in this order (icons by key in inside-section.tsx) */
-  cards: { key: InsideCardKey; title: string; text: string }[]
-  /** One sourced number (link in inside-section.tsx). The report's name and year stay as published. */
-  stat: string
-  statSource: string
-}
-
-export type Dictionary = Omit<typeof en, EnglishOnly> &
-  Partial<Pick<typeof en, EnglishOnly>> & { inside?: InsideCopy }
+export type Dictionary = typeof en
 export type BookingDict = Dictionary["booking"]

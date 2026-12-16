@@ -1,8 +1,8 @@
 /*
- * TORCH next to a DIY CRM and doing it by hand (English page): a white card on light grey, with the TORCH
+ * TORCH next to a DIY CRM and doing it by hand: a white card on light grey, with the TORCH
  * column as one peach block running through it. On phones the table scrolls sideways inside its own box, not the
  * page, and the first column stays in view; the box takes keyboard focus so the arrow keys scroll it too.
- * Text: src/i18n/dictionaries/en.ts (compare).
+ * Text: src/i18n/dictionaries/ (compare).
  */
 
 import Image from "next/image"
@@ -21,7 +21,7 @@ function Other({ children }: { children: string }) {
   )
 }
 
-export function CompareSection({ copy }: { copy: NonNullable<Dictionary["compare"]> }) {
+export function CompareSection({ copy }: { copy: Dictionary["compare"] }) {
   const [torch, ...others] = copy.columns
   const last = copy.rows.length - 1
 
@@ -31,7 +31,7 @@ export function CompareSection({ copy }: { copy: NonNullable<Dictionary["compare
         <div className="fade-in-view">
           <h2
             id="compare-title"
-            className="text-center text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
+            className="text-center text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px] rtl:leading-[1.35]"
           >
             <span className="block">{copy.title.lead}</span> <span className="block text-mute">{copy.title.rest}</span>
           </h2>
@@ -53,7 +53,7 @@ export function CompareSection({ copy }: { copy: NonNullable<Dictionary["compare
                 </colgroup>
                 <thead>
                   <tr>
-                    <th scope="col" className="sticky left-0 z-10 bg-white p-4 sm:px-8">
+                    <th scope="col" className="sticky start-0 z-10 bg-white p-4 sm:px-8">
                       <span className="sr-only">{copy.feature}</span>
                     </th>
                     <th scope="col" className="pt-3 text-start">
@@ -76,7 +76,7 @@ export function CompareSection({ copy }: { copy: NonNullable<Dictionary["compare
                     <tr key={row.name}>
                       <th
                         scope="row"
-                        className={`sticky left-0 z-10 border-t border-line bg-white px-4 py-5 text-start font-medium text-ink sm:px-8 sm:py-6 ${i === last ? "pb-8 sm:pb-9" : ""}`}
+                        className={`sticky start-0 z-10 border-t border-line bg-white px-4 py-5 text-start font-medium text-ink sm:px-8 sm:py-6 ${i === last ? "pb-8 sm:pb-9" : ""}`}
                       >
                         {row.name}
                       </th>

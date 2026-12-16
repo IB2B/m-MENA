@@ -1,5 +1,5 @@
 /*
- * The trial page's shared pieces (English): the main orange button, the outlined secondary button, the row
+ * The trial offer's shared pieces: the main orange button, the outlined secondary button, the row
  * of checks and the small label above a title. Buttons are 48px tall and full width on phones. The label
  * comes from the language file; the arrow is added here.
  */
@@ -37,7 +37,7 @@ export function TrialCta({
         )}
       >
         {label}
-        <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+        <ArrowRight aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
       </a>
     </div>
   )

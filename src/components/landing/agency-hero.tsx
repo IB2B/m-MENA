@@ -2,7 +2,7 @@
  * TORCH for marketing and sales agencies: top bar and hero. White page, Geist, pill buttons, TORCH
  * orange as the one accent. Hero, centered, top to bottom: eyebrow, two-tone title (light 300), subline, the hero
  * media (HERO_MEDIA: video with its presenter line, or an app screenshot, or nothing), the booking button
- * with the CRM link beside it, call note, team photos (once they exist). The only motion is one fade-in on load.
+ * with "Book a setup call" beside it, a row of checks, team photos (once they exist). The only motion is one fade-in on load.
  *
  * Text: src/i18n/dictionaries/ (header, hero, cta). Video, screenshot, team photos and presenter:
  * src/content/media.ts, chosen by the switches in src/content/flags.ts (see src/content/hero-media.ts).
@@ -63,27 +63,27 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
 
   return (
     <>
-      {/* English only: the trial offer in a thin light bar, one link as wide as the page. Scrolls away. */}
-      {t.trial && (
-        <a
-          href="#book"
-          data-event="cta_click"
-          data-cta="topbar"
-          className="group flex min-h-12 flex-wrap items-center justify-center gap-x-3 bg-cream px-5 py-2 text-center text-[13px] leading-5 text-body outline-none focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-inset sm:min-h-10"
-        >
-          <span>
-            {t.trial.topBar.text} <bdi lang="ar">{t.trial.topBar.arabic}</bdi>
-          </span>
-          <span className="inline-flex items-center gap-1 font-medium text-ink underline underline-offset-4 group-hover:text-body">
-            {t.trial.topBar.link}
-            <ArrowRight aria-hidden="true" className="size-3.5" />
-          </span>
-        </a>
-      )}
+      {/* The trial offer in a thin light bar, one link as wide as the page. Scrolls away. */}
+      <a
+        href="#book"
+        data-event="cta_click"
+        data-cta="topbar"
+        className="group flex min-h-12 flex-wrap items-center justify-center gap-x-3 bg-cream px-5 py-2 text-center text-[13px] leading-5 text-body outline-none focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-inset sm:min-h-10"
+      >
+        <span>
+          {t.trial.topBar.text}
+          {lang === "ar" ? "" : " "}
+          <bdi lang={lang === "ar" ? "en" : "ar"}>{t.trial.topBar.otherLanguage}</bdi>
+        </span>
+        <span className="inline-flex items-center gap-1 font-medium text-ink underline underline-offset-4 group-hover:text-body">
+          {t.trial.topBar.link}
+          <ArrowRight aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+        </span>
+      </a>
 
       {/* Top bar: TORCH mark; then the CRM link (from tablets up), language menu and orange pill */}
       <header className="sticky top-0 z-40 border-b border-hairline bg-white/90 backdrop-blur-md">
-        <div className={`mx-auto flex h-[68px] max-w-[1080px] items-center justify-between gap-3 px-5 sm:px-10${t.trial ? " max-[389px]:px-3" : ""}`}>
+        <div className="mx-auto flex h-[68px] max-w-[1080px] items-center justify-between gap-3 px-5 max-[389px]:px-3 sm:px-10">
           <a
             href={localizeHref(lang, "/")}
             aria-label={t.header.brand.homeLabel}
@@ -115,10 +115,10 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
               href="#book"
               data-event="cta_click"
               data-cta="nav"
-              className={`relative inline-flex h-9 items-center rounded-full bg-torch px-4 text-sm font-medium whitespace-nowrap text-white transition-colors after:absolute after:inset-x-0 after:-inset-y-1 hover:bg-torch-hover ${ring}${t.trial ? " max-sm:after:-inset-y-1.5 max-[389px]:px-3 max-[389px]:text-[13px]" : ""}`}
+              className={`relative inline-flex h-9 items-center rounded-full bg-torch px-4 text-sm font-medium whitespace-nowrap text-white transition-colors after:absolute after:inset-x-0 after:-inset-y-1 hover:bg-torch-hover max-sm:after:-inset-y-1.5 max-[389px]:px-3 max-[389px]:text-[13px] ${ring}`}
             >
               {t.header.navCta}
-              {t.trial && <ArrowRight aria-hidden="true" className="ms-1.5 hidden size-3.5 sm:block" />}
+              <ArrowRight aria-hidden="true" className="ms-1.5 hidden size-3.5 sm:block rtl:rotate-180" />
             </a>
           </div>
         </div>
@@ -148,7 +148,7 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
               <span className="block">
                 <Lead text={hero.headline.lead} underline={hero.headline.underline} />
               </span>{" "}
-              <span className={`block ${t.trial ? "text-torch" : "text-mute"}`}>
+              <span className="block text-torch">
                 <Lead text={hero.headline.rest} underline={hero.headline.underline} />
               </span>
             </h1>
@@ -196,40 +196,20 @@ export function AgencyHero({ lang, t }: { lang: Locale; t: Dictionary }) {
                   {t.cta.label}
                   <ArrowRight aria-hidden="true" className="size-4 rtl:rotate-180" />
                 </a>
-                {t.trial ? (
-                  <BookingLink
-                    href={t.trial.call.href}
-                    target="_blank"
-                    rel="noopener"
-                    data-event="cta_click"
-                    data-cta="hero_call"
-                    className={outlinePill}
-                  >
-                    {t.trial.call.label}
-                    <span className="sr-only"> {t.booking.newTab}</span>
-                  </BookingLink>
-                ) : (
-                  <BookingLink
-                    href={t.crm.href}
-                    target="_blank"
-                    rel="noopener"
-                    data-event="crm_click"
-                    data-cta="hero"
-                    className={`inline-flex min-h-12 items-center gap-1.5 rounded-full px-4 text-base font-medium text-ink underline underline-offset-4 hover:text-body ${ring}`}
-                  >
-                    {t.crm.label}
-                    <ArrowUpRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
-                    <span className="sr-only"> {t.booking.newTab}</span>
-                  </BookingLink>
-                )}
+                <BookingLink
+                  href={t.trial.call.href}
+                  target="_blank"
+                  rel="noopener"
+                  data-event="cta_click"
+                  data-cta="hero_call"
+                  className={outlinePill}
+                >
+                  {t.trial.call.label}
+                  <span className="sr-only"> {t.booking.newTab}</span>
+                </BookingLink>
               </div>
-              {t.trial ? (
-                <CheckRow items={t.trial.heroChecks} className="mt-5" />
-              ) : (
-                <p className="mx-auto mt-4 max-w-[640px] text-sm leading-relaxed text-body">
-                  {MONEY_BACK_CONFIRMED ? t.cta.moneyBackNote : hero.note}
-                </p>
-              )}
+              <CheckRow items={t.trial.heroChecks} className="mt-5" />
+              {MONEY_BACK_CONFIRMED && <p className="mt-3 text-sm leading-relaxed text-body">{t.cta.moneyBackNote}</p>}
 
               {/* Shown only once there are real photos (never stand-in faces) */}
               {photos.length > 0 && (

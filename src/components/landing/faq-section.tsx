@@ -49,14 +49,8 @@ export function FaqSection({ lang, t }: { lang: Locale; t: Dictionary }) {
               id="faq-title"
               className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px] rtl:leading-[1.35]"
             >
-              {typeof copy.title === "string" ? (
-                copy.title
-              ) : (
-                <>
-                  <span className="block">{copy.title.lead}</span>{" "}
-                  <span className="block text-mute">{copy.title.rest}</span>
-                </>
-              )}
+              <span className="block">{copy.title.lead}</span>{" "}
+              <span className="block text-mute">{copy.title.rest}</span>
             </h2>
           </div>
 
@@ -78,7 +72,7 @@ export function FaqSection({ lang, t }: { lang: Locale; t: Dictionary }) {
             ))}
           </div>
 
-          {t.trial && <TrialCta label={t.cta.label} location="faq" className="mt-10" />}
+          <TrialCta label={t.cta.label} location="faq" className="mt-10" />
         </div>
       </Frame>
     </section>

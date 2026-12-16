@@ -1,7 +1,7 @@
 /*
- * What TORCH does (English page): five steps as a plain numbered list, one line each, then a peach band with
- * the trial button and the link to the full feature list on the CRM site. Kept this simple on purpose:
- * no drawings or bullet lists here. Text: src/i18n/dictionaries/en.ts (features, crm).
+ * What TORCH does: five steps as a plain numbered list, one line each, then a peach band with
+ * the trial button, then "Book a call" for more features and the full feature list on the CRM site. Kept this simple on purpose:
+ * no drawings or bullet lists here. Text: src/i18n/dictionaries/ (features, crm).
  */
 
 import { ArrowUpRight } from "lucide-react"
@@ -11,7 +11,7 @@ import { Frame } from "@/components/landing/frame"
 import { Eyebrow, outlinePill, TrialCta } from "@/components/landing/trial-cta"
 import type { Dictionary } from "@/i18n"
 
-export function FeaturesSection({ copy, t }: { copy: NonNullable<Dictionary["features"]>; t: Dictionary }) {
+export function FeaturesSection({ copy, t }: { copy: Dictionary["features"]; t: Dictionary }) {
   return (
     <section id="inside" aria-labelledby="inside-title" className="scroll-mt-[68px] bg-white">
       <Frame className="px-5 py-[72px] sm:px-10 lg:py-[104px]">
@@ -20,7 +20,7 @@ export function FeaturesSection({ copy, t }: { copy: NonNullable<Dictionary["fea
             <Eyebrow>{copy.eyebrow}</Eyebrow>
             <h2
               id="inside-title"
-              className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
+              className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px] rtl:leading-[1.35]"
             >
               <span className="block">{copy.title.lead}</span>{" "}
               <span className="block text-mute">{copy.title.rest}</span>
@@ -49,7 +49,19 @@ export function FeaturesSection({ copy, t }: { copy: NonNullable<Dictionary["fea
             <TrialCta label={copy.cta} location="inside" className="shrink-0" />
           </div>
 
-          <p className="mt-8 text-center">
+          <p className="mt-10 text-center text-base text-body">{copy.more.text}</p>
+          <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <BookingLink
+              href={t.trial.call.href}
+              target="_blank"
+              rel="noopener"
+              data-event="cta_click"
+              data-cta="inside_call"
+              className={outlinePill}
+            >
+              {copy.more.link}
+              <span className="sr-only"> {t.booking.newTab}</span>
+            </BookingLink>
             <BookingLink
               href={t.crm.href}
               target="_blank"
@@ -59,10 +71,10 @@ export function FeaturesSection({ copy, t }: { copy: NonNullable<Dictionary["fea
               className={`${outlinePill} gap-1.5`}
             >
               {t.crm.more}
-              <ArrowUpRight aria-hidden="true" className="size-4" />
+              <ArrowUpRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
               <span className="sr-only"> {t.booking.newTab}</span>
             </BookingLink>
-          </p>
+          </div>
         </div>
       </Frame>
     </section>
