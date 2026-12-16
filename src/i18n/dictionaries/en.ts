@@ -125,6 +125,7 @@ export const en = {
     ],
     closing: "All of it set up by our team. You never touch the tech.",
     cta: "Start my free trial",
+    more: { text: "Want to know more features?", link: "Book a call" }, // same link as trial.call
   },
 
   // Each row: what it is, then one cell per column.
