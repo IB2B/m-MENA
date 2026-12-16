@@ -10,6 +10,7 @@
 
 import { MONEY_BACK_CONFIRMED, PRICE_FROM } from "@/content/flags"
 import { Frame } from "@/components/landing/frame"
+import { TrialCta } from "@/components/landing/trial-cta"
 import { fmt, formatNumber, type Locale } from "@/i18n/config"
 import type { Dictionary } from "@/i18n"
 
@@ -48,7 +49,14 @@ export function FaqSection({ lang, t }: { lang: Locale; t: Dictionary }) {
               id="faq-title"
               className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px] rtl:leading-[1.35]"
             >
-              {copy.title}
+              {typeof copy.title === "string" ? (
+                copy.title
+              ) : (
+                <>
+                  <span className="block">{copy.title.lead}</span>{" "}
+                  <span className="block text-mute">{copy.title.rest}</span>
+                </>
+              )}
             </h2>
           </div>
 
@@ -69,6 +77,8 @@ export function FaqSection({ lang, t }: { lang: Locale; t: Dictionary }) {
               </details>
             ))}
           </div>
+
+          {t.trial && <TrialCta label={t.cta.label} location="faq" className="mt-10" />}
         </div>
       </Frame>
     </section>
