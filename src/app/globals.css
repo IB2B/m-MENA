@@ -17,15 +17,10 @@
   --color-hairline: #ebebeb;
   --color-hairline-soft: #f2f2f2;
   --color-line: #e5e5e5; /* video and avatar borders */
-  --color-peach: #fff1e8; /* English page: TORCH's own column, offer card and band */
-  --color-cream: var(--cream); /* TORCH cream: the video poster card, the highlighted feature card */
-  /* "How it works" (dark section). Warm white on charcoal 16:1, muted 7.7:1 (6.9:1 on the card). The
-     brand orange is too light for white text (3.35:1), so the orange card uses a deeper orange (4.7:1). */
+  --color-peach: #fff1e8; /* TORCH's own column, offer card and band */
+  --color-cream: #f6f6f7; /* the soft surface behind sections, cards and the video cover (a light grey since Dec 2026) */
+  /* White text needs 4.5:1: the brand orange is too light (3.35:1), so solid orange cards use torch-deep (4.7:1). */
   --color-canvas-faq: rgb(245 245 245 / 0.4); /* FAQ section: #F5F5F5 at 40% */
-  --color-charcoal: #1a1815;
-  --color-charcoal-card: #25221f;
-  --color-warm: #f5f1e9;
-  --color-warm-mute: #b0aaa0;
   --color-torch-deep: #c44f00;
   --color-canvas: #fafafa;
   --color-torch: #ee5f00;
@@ -332,15 +327,6 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-}
-
-/* The soft surface behind sections and cards: TORCH cream in Arabic, a neutral light grey on the English
-   page (clean light theme, Dec 2026: white and grey, no black blocks, orange for buttons and highlights). */
-:root {
-  --cream: #f4f0e6;
-}
-html[lang="en"] {
-  --cream: #f6f6f7;
 }
 
 :root {

@@ -1,7 +1,7 @@
 /*
- * The 14-day offer (English page), before the FAQ, on light grey. Two cards side by side (stacked on phones):
+ * The 14-day offer, before the FAQ, on light grey. Two cards side by side (stacked on phones):
  * a receipt of the 12 tools TORCH replaces, every line crossed out in orange, then the peach card with
- * everything included and the trial button. Text: src/i18n/dictionaries/en.ts (offer).
+ * everything included and the trial button. Text: src/i18n/dictionaries/ (offer).
  */
 
 import { Check } from "lucide-react"
@@ -9,7 +9,7 @@ import { Check } from "lucide-react"
 import { Eyebrow, TrialCta } from "@/components/landing/trial-cta"
 import type { Dictionary } from "@/i18n"
 
-export function OfferSection({ copy }: { copy: NonNullable<Dictionary["offer"]> }) {
+export function OfferSection({ copy }: { copy: Dictionary["offer"] }) {
   const { receipt, card } = copy
 
   return (
@@ -20,7 +20,7 @@ export function OfferSection({ copy }: { copy: NonNullable<Dictionary["offer"]> 
             <Eyebrow>{copy.eyebrow}</Eyebrow>
             <h2
               id="offer-title"
-              className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px]"
+              className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-balance text-ink sm:text-[40px] lg:text-[44px] rtl:leading-[1.35]"
             >
               <span className="block">{copy.title.lead}</span>{" "}
               <span className="block text-mute">{copy.title.rest}</span>
