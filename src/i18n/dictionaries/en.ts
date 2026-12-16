@@ -5,9 +5,11 @@
 // Written for UAE / Gulf agency owners (Dec 2026): British spelling (enquiry), no shaming or
 // "you're losing" hooks, no pressure or countdowns, the AI never replaces the team.
 // The 14-day free trial (hero, FAQ, booking) is the CRM site's offer: trialDays in crm-lp/src/content/pricing.ts.
-// Kept short on purpose (Dec 2026): one idea per section; the full feature list is on the CRM site.
+// The English page sells the 14-day trial and has more sections than the Arabic one: the blocks listed in
+// EnglishOnly (bottom of this file) are English only, and `inside` is Arabic only.
 
 export type InsideCardKey = "answer" | "book" | "followup"
+export type TwoToneTitle = { lead: string; rest: string }
 export type HowTone = "cream" | "dark" | "orange"
 
 export const en = {
@@ -21,7 +23,7 @@ export const en = {
   // Top bar
   header: {
     brand: { name: "TORCH", by: "by Intelligent B2B", homeLabel: "TORCH by Intelligent B2B, home" },
-    navCta: "Book a call",
+    navCta: "Start free trial",
     language: "Language", // names the language menu's list for screen readers
   },
 
@@ -34,19 +36,38 @@ export const en = {
 
   // Shared by every main button
   cta: {
-    label: "Book your free setup call",
+    label: "Start my 14-day free trial",
     // Note under the main buttons when MONEY_BACK_CONFIRMED is on (src/content/flags.ts)
     moneyBackNote: "20 minutes · No contracts · 30-day money-back guarantee",
   },
 
-  hero: {
-    eyebrow: "For marketing and sales agencies",
-    headline: {
-      lead: "Clients choose the agency that answers first.", // first line, black
-      rest: "With TORCH, that's always you.", // second line, grey
-      underline: "always", // one word that gets the orange underline ("" for none), on either line
+  // English only: the trial offer's shared pieces
+  trial: {
+    // Thin light bar above the header; the whole bar is one link to #book
+    topBar: {
+      text: "14 days free · Setup included · No contracts · Support in English and",
+      arabic: "العربية", // ends the line above, marked as Arabic for screen readers
+      link: "Start your free trial",
     },
-    sub: "TORCH answers every enquiry in seconds, books the call and follows up for you. Our team sets it all up in a week.",
+    // Secondary button: the booking page on the CRM site (opens in a new tab)
+    call: { label: "Book a setup call", href: "https://crm.intelligentb2b.com/en/book?source=agency-landing" },
+    heroChecks: ["Full access for 14 days", "Setup included", "No contracts", "English and Arabic support"],
+    book: {
+      formTitle: "Start your 14-day free trial", // above the calendar
+      talkFirst: "Prefer to talk first?",
+      talkLink: "Book a 20-minute setup call", // same link as `call`
+      checks: ["14 days free", "Setup included", "No contracts"],
+    },
+  },
+
+  hero: {
+    eyebrow: "For marketing and sales agencies in the UAE",
+    headline: {
+      lead: "Answer every lead in seconds.", // first line, black
+      rest: "Close them before your competitors reply.", // second line, orange
+      underline: "", // one word that gets the orange underline ("" for none), on either line
+    },
+    sub: "TORCH replies to every WhatsApp, Instagram and website enquiry instantly, books the call and follows up until they say yes. Try the full system free for 14 days. Our team sets it up for you.",
     // Screen-reader description of the app screenshot under the headline (HERO_MEDIA = "screenshot")
     screenshotAlt:
       "TORCH team inbox: unread conversations on the left, an email thread in the middle and the contact's details on the right, with names blurred.",
@@ -68,7 +89,7 @@ export const en = {
         seek: "Video position",
       },
     },
-    note: "14-day free trial. No contracts. Support in Arabic and English.",
+    note: "", // the check row (trial.heroChecks) takes its place
     trust: "Set up by a real team, not a ticket queue.", // beside the team photos, once they exist
     teamLabel: "Our setup team", // names the row of faces for screen readers
     founder: {
@@ -77,37 +98,59 @@ export const en = {
     },
   },
 
-  inside: {
-    title: {
-      lead: "TORCH does the chasing.", // black
-      rest: "You close the deals.", // grey
+  // English only. Four numbers on light grey (source link in stats-section.tsx).
+  stats: {
+    title: { lead: "In the UAE, speed wins the client.", rest: "Here's the proof." },
+    items: [
+      { value: "85%", label: "of UAE residents want businesses to be on WhatsApp." },
+      { value: "88%", label: "say WhatsApp is the fastest way to get a clear answer." },
+      { value: "87%", label: "prefer a real person to a bot. TORCH replies fast, then hands over to you." },
+      { value: "21x", label: "more likely to qualify a lead when you reply in 5 minutes, not 30." },
+    ],
+    sources: {
+      label: "Sources:",
+      linked: "Zbooni & YouGov, 1,000 UAE residents, 2024",
+      rest: "Lead Response Management Study (Oldroyd / InsideSales.com).",
     },
-    // Exactly 3, in this order (icons by key in inside-section.tsx)
-    cards: [
-      {
-        key: "answer",
-        title: "Answers in seconds",
-        text: "WhatsApp, Instagram, email and your website in one inbox. An AI assistant replies at once, then your team takes over.",
-      },
-      {
-        key: "book",
-        title: "Books the call",
-        text: "Leads pick a time in your calendar and get WhatsApp reminders, so they don't forget.",
-      },
-      {
-        key: "followup",
-        title: "Follows up until they reply",
-        text: "No proposal goes cold. Follow-ups go out on WhatsApp and email automatically.",
-      },
-    ] as { key: InsideCardKey; title: string; text: string }[],
-    // One sourced number (link in inside-section.tsx). The report's name and year stay as published.
-    stat: "85% of UAE residents want businesses to offer WhatsApp.",
-    statSource: "Zbooni & YouGov, 2024",
+    cta: "Try it free for 14 days",
+  },
+
+  // English only. Five numbered steps, then the band with the button.
+  features: {
+    eyebrow: "From first message to signed client",
+    title: { lead: "Everything you need to win the client.", rest: "In one app." },
+    // One line each; the full list is on the CRM site (the link under it)
+    steps: [
+      { title: "Answer", text: "Your assistant replies in seconds, day and night." },
+      { title: "Book", text: "Leads pick a time straight from the chat." },
+      { title: "Follow up", text: "Automatic WhatsApp and email follow-ups until they reply." },
+      { title: "Close", text: "Every deal on one pipeline, with its value." },
+      { title: "Get recommended", text: "Google review requests after every project." },
+    ],
+    closing: "All of it set up by our team. You never touch the tech.",
+    cta: "Start my free trial",
+  },
+
+  // English only. Each row: what it is, then one cell per column.
+  compare: {
+    title: { lead: "Why agencies pick TORCH.", rest: "Side by side." },
+    feature: "Feature", // names the first column for screen readers (its header is blank)
+    yes: "Yes", // read in place of a check mark on its own
+    columns: ["TORCH", "A DIY CRM", "Doing it by hand"],
+    // `torch`: the words after the check mark ("" for the check alone)
+    rows: [
+      { name: "Replies on WhatsApp in seconds", torch: "", diy: "Add-on", hand: "When you're free" },
+      { name: "Books the call for you", torch: "", diy: "If you build it", hand: "Back and forth" },
+      { name: "Follows up until they reply", torch: "", diy: "If you build it", hand: "If you remember" },
+      { name: "Set up for you", torch: "In 7 days", diy: "Weeks, by you", hand: "Never" },
+      { name: "Support in English and Arabic", torch: "Real people", diy: "Ticket queue", hand: "None" },
+    ],
+    cta: "Try TORCH free",
   },
 
   how: {
     title: {
-      lead: "Live in a week.", // warm white
+      lead: "Live in 7 days.", // warm white
       rest: "We do the hard part.", // muted
     },
     // In order. `tone` picks the card colours.
@@ -115,20 +158,20 @@ export const en = {
       {
         tone: "cream",
         label: "Day 1",
-        title: "Book a 20-minute call",
-        text: "We look at how leads reach you today.",
+        title: "A 20-minute call",
+        text: "Tell us how enquiries reach you today. We open your account live.",
       },
       {
         tone: "dark",
         label: "Days 2–6",
-        title: "We set everything up",
-        text: "WhatsApp, Instagram, email, calendar and follow-ups. You don't touch anything.",
+        title: "We build everything",
+        text: "WhatsApp, Instagram, email, calendar and follow-ups, connected by our team.",
       },
       {
         tone: "orange",
-        label: "Day 7",
-        title: "You go live",
-        text: "Every new lead gets an answer in seconds. You take the calls.",
+        label: "Day 7 · Live",
+        title: "You answer first",
+        text: "Every enquiry answered, booked and followed up. You step in to close.",
       },
     ] as { tone: HowTone; label: string; title: string; text: string }[],
   },
@@ -149,26 +192,74 @@ export const en = {
     ],
   },
 
+  // English only. Before the FAQ.
+  offer: {
+    eyebrow: "The offer",
+    title: { lead: "Everything. Set up for you.", rest: "Free for 14 days." },
+    text: "Use the full system for 14 days. If it's not for you, cancel before the trial ends and you pay nothing. No contract after that either.",
+    // The tools TORCH replaces, crossed out
+    receipt: {
+      title: { lead: "12 tools.", rest: "One login. One bill." },
+      text: "A CRM here, a calendar there, a chatbot nobody finished setting up. TORCH replaces the whole stack.",
+      label: "What you stop paying for",
+      tools: [
+        "CRM & pipeline",
+        "Shared inbox",
+        "Booking calendar",
+        "AI chat assistant",
+        "Email campaigns",
+        "WhatsApp tool",
+        "Social planner",
+        "Funnel builder",
+        "Review requests",
+        "Invoices",
+        "Automations",
+        "Reports",
+      ],
+      total: { label: "TORCH, set up for you", value: "One plan" },
+    },
+    // What you get, with the button
+    card: {
+      title: "TORCH for your agency",
+      badge: "14 DAYS FREE",
+      points: [
+        "Your own TORCH account, built by our team",
+        "WhatsApp, Instagram, Messenger and email in one inbox",
+        "Instant replies and call booking, 24/7",
+        "Pipeline, follow-ups, invoices and payments",
+        "Campaigns, Google reviews and reports",
+        "Mobile app for iOS and Android",
+        "Real people on support, in English and Arabic",
+      ],
+      footer: "Setup: included · Contract: none · Plan: chosen with you on the call",
+      cta: "Claim my 14 free days",
+    },
+  },
+
   faq: {
-    title: "Questions agencies ask us.",
+    title: { lead: "Questions?", rest: "Straight answers." } as string | TwoToneTitle,
     // `id` marks the answers the switches in src/content/flags.ts add to
     items: [
       {
-        q: "We already use a CRM. Why switch?",
-        a: "Most agencies we talk to have leads spread across WhatsApp, DMs, email and a spreadsheet. TORCH puts them in one inbox and follows up for you, so nothing slips.",
+        q: "We already have a CRM. Why switch?",
+        a: "Does yours answer WhatsApp at midnight, book the call and chase the reply? If not, it's a contact list. TORCH does the work, and our team sets it up.",
       },
       {
-        q: "Do I have to set anything up myself?",
-        a: "No. Our team sets everything up in a week. On day 7 we walk you through it and you start using it.",
+        q: "Do I need to set anything up?",
+        a: "No. Our team sets everything up in 7 days. You answer clients and show up to calls.",
+      },
+      {
+        q: "Will clients feel they're talking to a bot?",
+        a: "No. Your assistant replies instantly and books the call, then you take over when it matters.",
       },
       {
         q: "Does it work with WhatsApp?",
-        a: "Yes. WhatsApp is the heart of TORCH. We connect it for you during setup.",
+        a: "Yes. We connect your WhatsApp during setup.",
       },
       {
         id: "price",
         q: "How much does it cost?",
-        a: "You start with a 14-day free trial. Cancel before it ends and you pay nothing; otherwise your monthly plan begins, with setup included and no contract. We'll show you the right plan for your agency on the call.",
+        a: "14 days free first. Then one monthly plan with setup included, picked with you on the call.",
       },
       {
         id: "contract",
@@ -182,12 +273,12 @@ export const en = {
 
   book: {
     title: {
-      lead: "Your next client is already looking for you.", // black
-      rest: "Be the first to answer.", // grey
+      lead: "Your next client is messaging right now.", // black
+      rest: "Start answering first today.", // orange
     },
-    sub: "Pick a time for a free 20-minute call.",
+    sub: "Full access for 14 days. Our team sets it up with you. Cancel before day 14 and you pay nothing.",
     whatsapp: "Or message us on WhatsApp",
-    note: "14-day free trial · Setup included · Cancel anytime",
+    note: "", // the check row (trial.book.checks) takes its place
   },
 
   // The calendar in #book (components/booking/*): steps, form, errors, confirmation
@@ -278,5 +369,18 @@ export const en = {
   },
 }
 
-export type Dictionary = typeof en
+type EnglishOnly = "trial" | "stats" | "features" | "compare" | "offer"
+
+/** The three cards and one number after the hero: the Arabic page only (the English one has stats + features). */
+export type InsideCopy = {
+  title: TwoToneTitle
+  /** Exactly 3, in this order (icons by key in inside-section.tsx) */
+  cards: { key: InsideCardKey; title: string; text: string }[]
+  /** One sourced number (link in inside-section.tsx). The report's name and year stay as published. */
+  stat: string
+  statSource: string
+}
+
+export type Dictionary = Omit<typeof en, EnglishOnly> &
+  Partial<Pick<typeof en, EnglishOnly>> & { inside?: InsideCopy }
 export type BookingDict = Dictionary["booking"]

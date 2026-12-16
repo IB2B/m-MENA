@@ -1,4 +1,5 @@
 /*
+ * Arabic page only (the English one has stats-section.tsx and features-section.tsx instead).
  * What TORCH does, in three cards: answers, books, follows up. Then one sourced number and a link to the
  * CRM site, which has the full feature list. Kept to three on purpose: don't grow this back into a grid.
  *
@@ -14,9 +15,10 @@ import { ArrowUpRight, CalendarCheck, MailCheck, MessagesSquare, type LucideIcon
 import { BookingLink } from "@/components/landing/booking-link"
 import { Frame } from "@/components/landing/frame"
 import type { Dictionary } from "@/i18n"
-import type { InsideCardKey } from "@/i18n/dictionaries/en"
+import type { InsideCardKey, InsideCopy } from "@/i18n/dictionaries/en"
 
-const STAT_SOURCE = "https://communicateonline.me/news/85-percent-of-uae-residents-want-businesses-to-use-whatsapp/"
+/** Also linked under the English page's numbers (stats-section.tsx). */
+export const STAT_SOURCE = "https://communicateonline.me/news/85-percent-of-uae-residents-want-businesses-to-use-whatsapp/"
 
 const ICONS: Record<InsideCardKey, LucideIcon> = {
   answer: MessagesSquare,
@@ -26,9 +28,7 @@ const ICONS: Record<InsideCardKey, LucideIcon> = {
 
 const ring = "outline-none focus-visible:ring-2 focus-visible:ring-torch focus-visible:ring-offset-2"
 
-export function InsideSection({ t }: { t: Dictionary }) {
-  const copy = t.inside
-
+export function InsideSection({ copy, t }: { copy: InsideCopy; t: Dictionary }) {
   return (
     <section id="inside" aria-labelledby="inside-title" className="scroll-mt-[68px] bg-white">
       <Frame className="px-5 py-[72px] sm:px-10 lg:py-[104px]">
